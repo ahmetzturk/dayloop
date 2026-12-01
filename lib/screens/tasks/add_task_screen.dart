@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 
 import 'package:dayloop/models/task.dart';
+import 'package:dayloop/services/ai_service.dart';
 import 'package:dayloop/utils/date_format.dart';
 
+// Hem yeni görev eklemek hem de var olan görevi düzenlemek için kullanılır.
+// task verilirse form o görevin bilgileriyle dolu açılır.
 class AddTaskScreen extends StatefulWidget {
-  const AddTaskScreen({super.key});
+  const AddTaskScreen({super.key, this.task});
+
+  final Task? task;
 
   @override
   State<AddTaskScreen> createState() => _AddTaskScreenState();
@@ -18,19 +23,79 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
   late DateTime _dateTime;
   bool _hasReminder = true;
 
+  // Yapay zeka ile doldurma alanı
+  final _sentenceController = TextEditingController();
+  bool _isAiLoading = false;
+
+  bool get _isEditing => widget.task != null;
+
   @override
   void initState() {
     super.initState();
-    // Varsayılan olarak bir sonraki tam saat seçili gelir
-    final now = DateTime.now();
-    _dateTime = DateTime(now.year, now.month, now.day, now.hour + 1);
+    final task = widget.task;
+    if (task != null) {
+      _titleController.text = task.title;
+      _descriptionController.text = task.description;
+      _dateTime = task.dateTime;
+      _hasReminder = task.hasReminder;
+    } else {
+      // Varsayılan olarak bir sonraki tam saat seçili gelir
+      final now = DateTime.now();
+      _dateTime = DateTime(now.year, now.month, now.day, now.hour + 1);
+    }
   }
 
   @override
   void dispose() {
     _titleController.dispose();
     _descriptionController.dispose();
+    _sentenceController.dispose();
     super.dispose();
+  }
+
+  // Yazılan cümleyi yapay zekaya gönderir ve formu gelen cevapla doldurur.
+  // Kullanıcı formu kontrol edip kendisi kaydeder.
+  Future<void> _fillWithAi() async {
+    final sentence = _sentenceController.text.trim();
+    if (sentence.isEmpty) return;
+
+    setState(() {
+      _isAiLoading = true;
+    });
+
+    AiTaskResult? result;
+    try {
+      result = await AiService.parseSentence(sentence);
+    } catch (e) {
+      // İnternet yoksa ya da servis cevap vermezse buraya düşer
+      result = null;
+    }
+
+    if (!mounted) return;
+    setState(() {
+      _isAiLoading = false;
+      if (result != null) {
+        _titleController.text = result.title;
+        final date = result.date ?? _dateTime;
+        _dateTime = DateTime(
+          date.year,
+          date.month,
+          date.day,
+          result.hour ?? _dateTime.hour,
+          result.minute ?? _dateTime.minute,
+        );
+      }
+    });
+
+    if (result == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Yapay zeka şu an yanıt veremedi. Formu elle doldurabilirsin.',
+          ),
+        ),
+      );
+    }
   }
 
   Future<void> _pickDate() async {
@@ -75,24 +140,51 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     final task = Task(
+      // Düzenlemede id ve tamamlanma durumu aynı kalır
+      id: widget.task?.id,
       title: _titleController.text.trim(),
       description: _descriptionController.text.trim(),
       dateTime: _dateTime,
       hasReminder: _hasReminder,
+      isDone: widget.task?.isDone ?? false,
     );
-    // Yeni görev, bu ekranı açan Görevler ekranına geri gönderilir
+    // Görev, bu ekranı açan Görevler ekranına geri gönderilir
     Navigator.pop(context, task);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Yeni Görev')),
+      appBar: AppBar(title: Text(_isEditing ? 'Görevi Düzenle' : 'Yeni Görev')),
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            // Yapay zeka alanı sadece yeni görev eklerken görünür
+            if (!_isEditing) ...[
+              TextField(
+                controller: _sentenceController,
+                decoration: const InputDecoration(
+                  labelText: 'Cümleyle ekle (yapay zeka)',
+                  hintText: "Örn: Yarın saat 10'da dişçi randevum var",
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 8),
+              FilledButton.tonalIcon(
+                onPressed: _isAiLoading ? null : _fillWithAi,
+                icon: _isAiLoading
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.auto_awesome),
+                label: const Text('Formu doldur'),
+              ),
+              const Divider(height: 32),
+            ],
             TextFormField(
               controller: _titleController,
               decoration: const InputDecoration(
