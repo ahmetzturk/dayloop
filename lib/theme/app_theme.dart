@@ -9,4 +9,15 @@ class AppTheme {
   static final ThemeData light = ThemeData(
     colorScheme: ColorScheme.fromSeed(seedColor: primary),
   );
+
+  static final ThemeData dark = ThemeData(
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: primary,
+      brightness: Brightness.dark,
+    ),
+  );
+
+  // Seçili tema. Ayarlar ekranı değiştirir, MaterialApp dinler.
+  // Şimdilik kaydedilmiyor, uygulama her açılışta açık temayla başlar.
+  static final themeMode = ValueNotifier<ThemeMode>(ThemeMode.light);
 }

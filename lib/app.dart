@@ -8,11 +8,19 @@ class DayloopApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Dayloop',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      home: const HomeShell(),
+    // Tema değişince MaterialApp yeniden çizilir
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: AppTheme.themeMode,
+      builder: (context, themeMode, child) {
+        return MaterialApp(
+          title: 'Dayloop',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: themeMode,
+          home: const HomeShell(),
+        );
+      },
     );
   }
 }
