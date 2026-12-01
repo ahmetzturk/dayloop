@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
+import 'package:dayloop/models/note.dart';
 import 'package:dayloop/models/task.dart';
 
 // Uygulamanın SQLite veritabanı. Tüm ekranlar veriye bu sınıf üzerinden ulaşır.
@@ -87,5 +88,23 @@ class DatabaseService {
     final db = await database;
     await db.delete('tasks', where: 'id = ?', whereArgs: [id]);
     tasksChanged.value++;
+  }
+
+  // Tüm notları getirir, en yeni not en üstte
+  static Future<List<Note>> getNotes() async {
+    final db = await database;
+    final rows = await db.query('notes', orderBy: 'createdAt DESC');
+    return rows.map((row) => Note.fromMap(row)).toList();
+  }
+
+  // Yeni notu kaydeder ve veritabanının verdiği id'yi nota yazar
+  static Future<void> insertNote(Note note) async {
+    final db = await database;
+    note.id = await db.insert('notes', note.toMap());
+  }
+
+  static Future<void> deleteNote(int id) async {
+    final db = await database;
+    await db.delete('notes', where: 'id = ?', whereArgs: [id]);
   }
 }
