@@ -2,6 +2,7 @@
 
 - **Ders:** Mobile Programming – İstanbul Üniversitesi Cerrahpaşa
 - **Proje yöneticisi:** Ahmet Öztürk
+- **Halkla ilişkiler sorumlusu:** Aykut Demir
 - **Ekip:** Ahmet Öztürk, Aykut Demir
 - **Repo:** <https://github.com/ahmetzturk/dayloop>
 - **Güncelleme:** 1 Kasım 2026
@@ -101,16 +102,17 @@ Kullanılacak Flutter paketleri, ilgili özelliğe başlanırken belirlenip bu d
 
 Haftalar dersin haftalarıdır.
 
+**İlk sunum:** 18 Kasım 2026, ders içinde (Ahmet ve Aykut birlikte)
+
 ### Hafta 5 – Hazırlık
 
 - Ahmet: Geliştirme ortamı, GitHub reposu, kapsam dokümanı, ekran taslakları
 - Aykut: Geliştirme ortamı, tanıtım kanalının açılması
 
-### Hafta 6 – İlk sunum
+### Hafta 6
 
 - Ahmet: Görev ekleme ve listeleme ekranları
 - Aykut: Uygulama iskeleti ve alt menü
-- Birlikte: İlk sunum
 
 ### Hafta 7
 
