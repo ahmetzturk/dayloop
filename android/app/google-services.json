@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1026497224668",
+    "project_id": "dayloop-12e65",
+    "storage_bucket": "dayloop-12e65.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1026497224668:android:bca4f84058e354170cb919",
+        "android_client_info": {
+          "package_name": "com.example.dayloop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzgKMvjva2fJ-CTcQfANK8eVDMoUiRihA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

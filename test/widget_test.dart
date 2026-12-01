@@ -3,7 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:dayloop/app.dart';
 
+import 'test_helpers.dart';
+
 void main() {
+  setUp(setUpTestDatabase);
+
   testWidgets('Uygulama Bugün ekranıyla açılıyor', (WidgetTester tester) async {
     await tester.pumpWidget(const DayloopApp());
 
