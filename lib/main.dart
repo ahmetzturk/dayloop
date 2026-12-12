@@ -8,6 +8,12 @@ import 'package:dayloop/firebase_options.dart';
 import 'package:dayloop/services/notification_service.dart';
 import 'package:dayloop/services/settings_service.dart';
 
+// Geliştirirken kullanılacak App Check debug token'ı. Gizli olduğu için koda
+// yazılmaz, çalıştırırken verilir:
+//   flutter run --dart-define=APP_CHECK_DEBUG_TOKEN=<konsola kayıtlı token>
+// Verilmezse cihaz kendi token'ını üretir (o da konsola kaydedilmelidir).
+const _appCheckDebugToken = String.fromEnvironment('APP_CHECK_DEBUG_TOKEN');
+
 Future<void> main() async {
   // runApp'ten önce eklenti (plugin) kullanılacaksa bu satır gerekli
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,7 +31,11 @@ Future<void> main() async {
     // Geliştirme sırasında (debug) her cihazın debug token'ı konsola kaydedilir.
     await FirebaseAppCheck.instance.activate(
       providerAndroid: kDebugMode
-          ? const AndroidDebugProvider()
+          ? AndroidDebugProvider(
+              debugToken: _appCheckDebugToken.isEmpty
+                  ? null
+                  : _appCheckDebugToken,
+            )
           : const AndroidPlayIntegrityProvider(),
     );
   } catch (e) {
