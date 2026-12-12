@@ -3,6 +3,7 @@ class Note {
     this.id,
     required this.title,
     this.content = '',
+    this.colorIndex = 0,
     required this.createdAt,
   });
 
@@ -10,6 +11,8 @@ class Note {
   int? id;
   final String title;
   final String content;
+  // Not kartının rengi, AppTheme.noteColors listesindeki sırası
+  final int colorIndex;
   final DateTime createdAt;
 
   // Veritabanına yazmak için notu Map'e çevirir
@@ -18,6 +21,7 @@ class Note {
       'id': id,
       'title': title,
       'content': content,
+      'colorIndex': colorIndex,
       'createdAt': createdAt.toIso8601String(),
     };
   }
@@ -28,6 +32,7 @@ class Note {
       id: map['id'] as int,
       title: map['title'] as String,
       content: map['content'] as String,
+      colorIndex: map['colorIndex'] as int? ?? 0,
       createdAt: DateTime.parse(map['createdAt'] as String),
     );
   }
