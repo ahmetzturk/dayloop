@@ -5,7 +5,7 @@
 - **Halkla ilişkiler sorumlusu:** Aykut Demir
 - **Ekip:** Ahmet Öztürk, Aykut Demir
 - **Repo:** <https://github.com/ahmetzturk/dayloop>
-- **Güncelleme:** 1 Kasım 2026
+- **Güncelleme:** 12 Aralık 2026
 
 ## 1. Amaç
 
@@ -27,7 +27,7 @@ Uygulamanın ayırt edici özelliği, kullanıcının görev eklemek için form 
 - **Görev yönetimi:** Görev ekleme, düzenleme, silme ve tamamlandı olarak işaretleme. Her görevin başlığı, açıklaması, tarihi ve saati olur.
 - **Bugün ekranı:** Uygulama açıldığında günün görevlerini ve ilerlemeyi gösteren ana ekran.
 - **Notlar:** Başlık ve içerikten oluşan basit notlar.
-- **Hatırlatma bildirimi:** Saati gelen görev için telefon bildirimi.
+- **Hatırlatma bildirimi:** Saati gelen görev için telefon bildirimi. Kullanıcı bildirimin ne kadar önce geleceğini seçer (tam saatinde, 15 dakika, 30 dakika, 1 saat, 2 saat ya da 1 gün önce).
 - **Yerel veri saklama:** Tüm veriler cihazda **SQLite** veritabanında saklanır, internet olmadan çalışır.
 - **Gezinme:** Alt menü ile ekranlar arası geçiş (Bugün, Görevler, Notlar, Rutinler, Ayarlar).
 
@@ -38,7 +38,7 @@ Temel özellikler tamamlandıktan sonra eklenecek:
 - **Doğal dilden görev oluşturma (YZ):** Yazılan cümleden görevin otomatik oluşturulması.
 - **Günlük özet (YZ):** Günün görevlerinden kısa bir özet (ör. "Bugün 5 işin var, 2'si gecikmiş").
 - **Rutinler:** Tekrar eden işler için adım adım kontrol listesi (ör. Sabah rutini: su iç → spor → e-posta kontrol).
-- **Ayarlar:** Türkçe / İngilizce dil seçimi, açık / koyu tema.
+- **Ayarlar:** Türkçe / İngilizce dil seçimi, açık / koyu tema, yazı boyutu, saat dilimi. Ayarlar cihazda saklanır.
 
 ### Zaman kalırsa
 
@@ -60,14 +60,24 @@ Temel özellikler tamamlandıktan sonra eklenecek:
 - **Google Gemini (Firebase üzerinden):** Yapay zeka özellikleri için. API anahtarı uygulamanın içinde tutulmaz.
 - **Git + GitHub:** Sürüm kontrolü, ekip çalışması ve katkı takibi.
 
-Kullanılacak Flutter paketleri, ilgili özelliğe başlanırken belirlenip bu dokümana eklenecek.
+### Kullanılan Flutter paketleri
 
-## 5. Veri Modeli (Taslak)
+- **sqflite, path:** SQLite veritabanı (görevler, notlar, rutinler, ayarlar)
+- **flutter_local_notifications, timezone:** Görev ve rutin hatırlatma bildirimleri, saat dilimine göre zamanlama
+- **firebase_core, firebase_ai:** Gemini'ye Firebase üzerinden bağlanma
+- **firebase_app_check:** Yapay zeka isteklerinin yalnızca bizim uygulamamızdan geldiğini doğrulama
+- **flutter_localizations:** Tarih ve saat seçici gibi hazır parçaların Türkçe / İngilizce metinleri
+- **Testler için:** flutter_test, sqflite_common_ffi (veritabanını bilgisayarda çalıştırma), integration_test (cihazda çalışan yapay zeka testi)
 
-- **Görev:** başlık, açıklama, tarih ve saat, hatırlatma açık mı, tamamlandı mı
-- **Not:** başlık, içerik, son güncelleme tarihi
-- **Rutin:** ad
-- **Rutin adımı:** hangi rutine ait olduğu, adım metni, sırası
+## 5. Veri Modeli
+
+Veritabanı 2. sürümdedir; eski (1. sürüm) veritabanı silinmeden yükseltilir.
+
+- **Görev:** başlık, açıklama, tarih ve saat, hatırlatma açık mı, hatırlatmanın kaç dakika önce geleceği, tamamlandı mı
+- **Not:** başlık, içerik, renk, eklenme tarihi
+- **Rutin:** ad, her gün hatırlatma saati (isteğe bağlı), simge
+- **Rutin adımı:** hangi rutine ait olduğu, adım metni, sırası, işaretlendiği gün (adımlar her gün sıfırlanır)
+- **Ayar:** anahtar ve değer (tema, dil, yazı boyutu, saat dilimi)
 
 ## 6. Ekip ve Organizasyon
 
@@ -103,6 +113,8 @@ Kullanılacak Flutter paketleri, ilgili özelliğe başlanırken belirlenip bu d
 Haftalar dersin haftalarıdır.
 
 **İlk sunum:** 18 Kasım 2026, ders içinde (Ahmet ve Aykut birlikte)
+
+**İkinci sunum:** 2 Aralık 2026, ders içinde (Ahmet ve Aykut birlikte)
 
 ### Hafta 5 – Hazırlık
 
@@ -141,6 +153,14 @@ Haftalar dersin haftalarıdır.
 - Birlikte: Zaman kalırsa bulut yedekleme, son düzenlemeler
 
 **Her hafta:** ilerleme raporu (Ahmet), en az bir tanıtım paylaşımı (Aykut), performans takibinin güncellenmesi (Ahmet).
+
+### Plandaki değişiklikler ve durum (12 Aralık 2026)
+
+- SQLite altyapısı ve görevlerin kaydedilmesi, bildirimler ve Bugün ekranıyla birlikte Ahmet'in Pull Request'ine (#3) alındı. Aykut bu altyapıyı Notlar'da kullandı ve 2. sürüme yükseltti (#6).
+- Rutinler Hafta 9–10 yerine Hafta 12'de, Ayarlar (koyu tema #5, dil, yazı boyutu ve saat dilimi #6) Hafta 11–12'de tamamlandı.
+- Temel ve ek özelliklerin hepsi uygulamada çalışıyor. Günlük özet görevler sayılarak hazırlanıyor, yapay zeka ile özet yapılmadı.
+- Ahmet'in kalan işlerini Aykut devraldı. [Proje raporu](proje-raporu.md) hazırlandı.
+- Kalan işler: yapay zekanın Türkçe testinin cihazda çalıştırılması ve tanıtım videosu (Aykut).
 
 ## 8. Riskler ve Önlemler
 

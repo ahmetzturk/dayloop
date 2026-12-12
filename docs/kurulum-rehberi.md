@@ -131,6 +131,25 @@ Sonra:
 - Commit mesajları **Türkçe** ve ne yapıldığını anlatan kısa cümleler olur.
 - Kod içindeki değişken, sınıf ve dosya adları **İngilizce** olur.
 
+## 10. Testler ve Yapay Zeka
+
+- **Testleri çalıştırma:** `flutter test`. Testler bilgisayarda çalışır, telefon gerekmez.
+- **Yapay zeka özelliği:** İstekler Firebase App Check ile korunur. Geliştirme sırasında cihazın **debug token**'ı Firebase konsolunda kayıtlı olmalıdır: **App Check → Apps → Android uygulaması → Manage debug tokens → Add**. Token, uygulama ilk açıldığında Debug Console'da `Firebase App Check debug token: ...` satırında yazar.
+- Kayıtlı bir token'la çalıştırmak için (uygulama silinip kurulsa da token değişmez):
+
+  ```powershell
+  flutter run --dart-define=APP_CHECK_DEBUG_TOKEN=<kayitli-token>
+  ```
+
+- **Yapay zekanın Türkçe testi** (30 cümle, gerçek Gemini'ye istek atar, emülatör açık olmalı):
+
+  ```powershell
+  flutter test integration_test/ai_turkish_test.dart --dart-define=APP_CHECK_DEBUG_TOKEN=<kayitli-token>
+  ```
+
+  Bu test bittiğinde uygulamayı cihazdan kaldırır; uygulamanın verileri silinir.
+- **Token gizlidir:** koda, repoya ya da herkese açık bir yere yazılmaz.
+
 ## Sık Karşılaşılan Sorunlar
 
 - **`flutter` komutu tanınmıyor:** Path ayarını kontrol et, terminali ve VS Code'u tamamen kapatıp yeniden aç.
@@ -138,3 +157,6 @@ Sonra:
 - **Emülatör "virtualization / hypervisor" hatası veriyor:** BIOS'ta sanallaştırmayı (Intel VT-x / AMD-V) aç.
 - **`LF will be replaced by CRLF` uyarısı:** Zararsız, Windows'un satır sonu biçimiyle ilgili.
 - **Debug Console'da `Skipped ... frames`:** Emülatörde normal, görmezden gelebilirsin.
+- **Derlemede `Could not close incremental caches` / `different roots` hatası:** Proje ile Flutter paketleri farklı sürücülerdeyse (ör. proje D:, paketler C:) çıkar. `C:\Users\<kullanıcı>\.gradle\gradle.properties` dosyasına `kotlin.incremental=false` satırını ekle, sonra tekrar derle.
+- **Testler `Error when reading ... Sistem belirtilen dosyayı bulamıyor` ile duruyor:** Paket önbelleği yarım inmiştir. `flutter pub cache repair` ve ardından `flutter pub get` çalıştır.
+- **Yapay zeka "yanıt veremedi" diyor, Debug Console'da `App attestation failed` var:** Cihazın debug token'ı Firebase konsolunda kayıtlı değil (10. bölüm).
