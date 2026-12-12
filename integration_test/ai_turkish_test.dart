@@ -3,7 +3,9 @@
 //
 // Gerçek istek attığı için telefonda ya da emülatörde çalışır:
 //   flutter test integration_test/ai_turkish_test.dart
-// Cihazın App Check debug token'ı Firebase konsoluna kayıtlı olmalıdır.
+//     --dart-define=APP_CHECK_DEBUG_TOKEN=<Firebase konsoluna kayıtlı token>
+// Token gizlidir: koda ya da repoya yazılmaz, sadece komut satırında verilir.
+// Verilmezse cihazın kendi debug token'ı kullanılır (o da kayıtlı olmalıdır).
 
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -84,6 +86,9 @@ List<DateTime> _expectedDates(Object day, DateTime today) {
 bool _sameDay(DateTime a, DateTime b) =>
     a.year == b.year && a.month == b.month && a.day == b.day;
 
+// Komut satırından verilen App Check debug token'ı (boş olabilir)
+const _debugToken = String.fromEnvironment('APP_CHECK_DEBUG_TOKEN');
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -92,7 +97,9 @@ void main() {
       options: DefaultFirebaseOptions.currentPlatform,
     );
     await FirebaseAppCheck.instance.activate(
-      providerAndroid: const AndroidDebugProvider(),
+      providerAndroid: AndroidDebugProvider(
+        debugToken: _debugToken.isEmpty ? null : _debugToken,
+      ),
     );
 
     final now = DateTime.now();
