@@ -41,9 +41,9 @@ class AiService {
     final now = DateTime.now();
     final prompt =
         '''
-Kullanıcının Türkçe cümlesinden bir görev çıkar.
+Kullanıcının cümlesinden bir görev çıkar. Cümle Türkçe ya da İngilizce olabilir.
 Bugün: ${_isoDate(now)}, ${formatDate(now)}. Şu an saat: ${formatTime(now)}.
-- title: kısa görev başlığı, tarih ve saat ifadeleri olmadan, ilk harfi büyük, Türkçe karakterleri düzgün. Örnek: "Diş hekimi randevusu".
+- title: kısa görev başlığı, cümleyle aynı dilde, tarih ve saat ifadeleri olmadan, ilk harfi büyük, Türkçe karakterleri düzgün. Örnek: "Diş hekimi randevusu".
 - date: görevin tarihi, YYYY-AA-GG biçiminde. "yarın", "cuma", "haftaya" gibi ifadeleri bugüne göre hesapla. Cümlede tarih yoksa bu alanı yazma.
 - time: 24 saatlik SS:dd biçiminde. "akşam 7" 19:00 demektir. Cümlede saat yoksa bu alanı yazma.
 Cümle: "$sentence"
