@@ -2,9 +2,9 @@
 
 Proje yöneticisi bu dosyayı her hafta günceller. Proje sonunda her üyenin performans raporu bu kayıtlardan hazırlanır.
 
-**Son güncelleme:** 1 Kasım 2026
+**Son güncelleme:** 12 Aralık 2026
 
-**İşaretler:** ✅ Tamamlandı · 🔄 Devam ediyor · ⏳ Başlamadı · ⚠️ Gecikti
+**İşaretler:** ✅ Tamamlandı · 🔄 Devam ediyor · ⏳ Başlamadı · ⚠️ Gecikti · ↪ Başka üyeye geçti
 
 ## Değerlendirme ölçütleri
 
@@ -25,10 +25,17 @@ Proje yöneticisi bu dosyayı her hafta günceller. Proje sonunda her üyenin pe
 - ✅ Uygulama iskeleti Pull Request'inin (#1) incelenmesi ve birleştirilmesi (19.10.2026)
 - ✅ Görev ekleme ve listeleme ekranları (01.11.2026, Pull Request #2)
 - ✅ İlk Medium tanıtım yazısının hazırlanmasına destek (01.11.2026, Aykut ile birlikte)
-- 🔄 İlk sunum: sunum hazırlandı, 18.11.2026'da derste sunulacak (Aykut ile birlikte)
-- ⏳ Hatırlatma bildirimleri
+- ✅ İlk sunum (18.11.2026, Aykut ile birlikte)
+- ✅ Hatırlatma bildirimleri (02.12.2026, Pull Request #3)
+- ✅ SQLite veritabanı altyapısı; görevlerin kaydedilmesi, düzenlenmesi ve silinmesi (02.12.2026, Pull Request #3)
+- ✅ Bugün ekranı ve günlük özet (02.12.2026, Pull Request #3)
+- ✅ Doğal dilden görev oluşturma: Gemini, Firebase ve App Check (02.12.2026, Pull Request #3)
+- ✅ Notlar Pull Request'inin (#4) birleştirilmesi (02.12.2026)
+- ✅ İkinci sunum (02.12.2026, Aykut ile birlikte)
+- ↪ Yapay zekanın Türkçe testinin cihazda çalıştırılması: Aykut'a geçti
+- ↪ Proje raporu: Aykut'a geçti
 
-**Özet:** 10 tamamlandı, 1 devam ediyor, 1 başlamadı · 16 commit, 1 Pull Request (01.11.2026 itibarıyla)
+**Özet:** 17 tamamlandı, 2 başka üyeye geçti · 25 commit ve 2 birleştirme, 2 Pull Request (12.12.2026 itibarıyla)
 
 ## Aykut Demir
 
@@ -37,8 +44,21 @@ Proje yöneticisi bu dosyayı her hafta günceller. Proje sonunda her üyenin pe
 - ✅ Geliştirme ortamının kurulması (19.10.2026)
 - ✅ Uygulama iskeleti ve alt menü (19.10.2026, Pull Request #1)
 - ✅ Görev ekranları Pull Request'inin (#2) incelenmesi ve birleştirilmesi (01.11.2026)
-- 🔄 İlk sunum: 18.11.2026'da derste sunulacak (Ahmet ile birlikte)
+- ✅ İlk sunum (18.11.2026, Ahmet ile birlikte)
 - ✅ Tanıtım kanalının açılması ve ilk paylaşım (01.11.2026, Medium)
-- ⏳ SQLite veritabanı altyapısı ve görevlerin kaydedilmesi
+- ↪ SQLite veritabanı altyapısı ve görevlerin kaydedilmesi: Ahmet'in Pull Request'ine (#3) alındı
+- ✅ Görevler Pull Request'inin (#3) birleştirilmesi (02.12.2026)
+- ✅ Notlar ekranı ve not veritabanı işlemleri (02.12.2026, Pull Request #4)
+- ✅ Ayarlar: koyu tema (02.12.2026, Pull Request #5)
+- ✅ İkinci sunum (02.12.2026, Ahmet ile birlikte)
+- ⚠️ Rutinler (12.12.2026, Pull Request #6; plan Hafta 9–10'du)
+- ✅ Ayarlar: dil, yazı boyutu, saat dilimi; ayarların kaydedilmesi (12.12.2026, Pull Request #6)
+- ✅ Veritabanının 2. sürüme yükseltilmesi; notların düzenlenmesi ve rengi (12.12.2026, Pull Request #6)
+- ✅ Hatırlatma zamanı seçimi ve ekranların taslaklara yaklaştırılması (12.12.2026, Pull Request #6)
+- ✅ Proje raporu, ekran görüntüleri ve kurulum rehberinin güncellenmesi (12.12.2026, Ahmet'ten devralındı)
+- 🔄 Yapay zekanın Türkçe testinin cihazda çalıştırılması (Ahmet'ten devralındı; test hazır, App Check kaydı bekleniyor)
+- ⏳ Tanıtım videosu
 
-**Özet:** 6 tamamlandı, 1 devam ediyor, 1 başlamadı · 4 commit, 1 Pull Request (01.11.2026 itibarıyla)
+**Not:** #5 ve #6 Ahmet'in incelemesi beklenmeden birleştirildi. Bundan sonra Pull Request'lerde Ahmet reviewer olarak eklenecek ve birleştirmeyi o yapacak.
+
+**Özet:** 15 tamamlandı, 1 devam ediyor, 1 gecikti, 1 başka üyeye geçti, 1 başlamadı · 12 commit ve 4 birleştirme, 4 Pull Request (12.12.2026 itibarıyla)
