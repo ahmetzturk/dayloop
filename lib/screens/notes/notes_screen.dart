@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:dayloop/models/note.dart';
 import 'package:dayloop/screens/notes/add_note_screen.dart';
 import 'package:dayloop/services/database_service.dart';
+import 'package:dayloop/utils/strings.dart';
+import 'package:dayloop/widgets/note_card.dart';
+import 'package:dayloop/widgets/screen_title.dart';
 
 class NotesScreen extends StatefulWidget {
   const NotesScreen({super.key});
@@ -15,6 +18,8 @@ class _NotesScreenState extends State<NotesScreen> {
   // Notlar SQLite'ta saklanır, bu liste ekranda gösterilen kopyasıdır
   List<Note> _notes = [];
   bool _isLoading = true;
+  // Arama kutusuna yazılan metin
+  String _query = '';
 
   @override
   void initState() {
@@ -31,6 +36,19 @@ class _NotesScreenState extends State<NotesScreen> {
     });
   }
 
+  // Başlığında ya da içeriğinde aranan metin geçen notlar
+  List<Note> get _filteredNotes {
+    final query = _query.trim().toLowerCase();
+    if (query.isEmpty) return _notes;
+    return _notes
+        .where(
+          (note) =>
+              note.title.toLowerCase().contains(query) ||
+              note.content.toLowerCase().contains(query),
+        )
+        .toList();
+  }
+
   Future<void> _openAddNote() async {
     final note = await Navigator.push<Note>(
       context,
@@ -43,7 +61,20 @@ class _NotesScreenState extends State<NotesScreen> {
     await _loadNotes();
   }
 
+  // Nota dokununca aynı form dolu olarak açılır
+  Future<void> _openEditNote(Note note) async {
+    final edited = await Navigator.push<Note>(
+      context,
+      MaterialPageRoute(builder: (context) => AddNoteScreen(note: note)),
+    );
+    if (edited == null) return;
+
+    await DatabaseService.updateNote(edited);
+    await _loadNotes();
+  }
+
   Future<void> _deleteNote(Note note) async {
+    final s = S.of(context);
     setState(() {
       _notes.remove(note);
     });
@@ -51,55 +82,84 @@ class _NotesScreenState extends State<NotesScreen> {
 
     if (!mounted) return;
     ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('"${note.title}" silindi')));
+        .showSnackBar(SnackBar(content: Text(s.deleted(note.title))));
   }
 
   @override
   Widget build(BuildContext context) {
+    final s = S.of(context);
+    final notes = _filteredNotes;
     return Scaffold(
-      appBar: AppBar(title: const Text('Notlar')),
+      appBar: AppBar(title: ScreenTitle(s.notes)),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _notes.isEmpty
-          ? const Center(
-              child: Text(
-                'Henüz not yok.\nEklemek için + düğmesine bas.',
-                textAlign: TextAlign.center,
-              ),
-            )
-          : ListView.builder(
-              itemCount: _notes.length,
-              itemBuilder: (context, index) {
-                final note = _notes[index];
-                // Not sola kaydırılınca silinir
-                return Dismissible(
-                  key: ValueKey(note.id),
-                  direction: DismissDirection.endToStart,
-                  background: Container(
-                    color: Colors.red,
-                    alignment: Alignment.centerRight,
-                    padding: const EdgeInsets.only(right: 24),
-                    child: const Icon(Icons.delete, color: Colors.white),
+          ? Center(child: Text(s.noNotes, textAlign: TextAlign.center))
+          : Column(
+              children: [
+                // Taslaktaki arama kutusu
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                  child: TextField(
+                    decoration: InputDecoration(
+                      hintText: s.searchNotes,
+                      prefixIcon: const Icon(Icons.search),
+                      isDense: true,
+                    ),
+                    onChanged: (value) {
+                      setState(() {
+                        _query = value;
+                      });
+                    },
                   ),
-                  onDismissed: (direction) => _deleteNote(note),
-                  child: ListTile(
-                    leading: const Icon(Icons.sticky_note_2_outlined),
-                    title: Text(note.title),
-                    // Uzun içeriğin sadece ilk iki satırı görünür
-                    subtitle: note.content.isEmpty
-                        ? null
-                        : Text(
-                            note.content,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                  ),
-                );
-              },
+                ),
+                Expanded(
+                  child: notes.isEmpty
+                      ? Center(child: Text(s.noMatchingNotes))
+                      // Notlar iki sütunlu renkli kartlar halinde
+                      : GridView.builder(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                mainAxisSpacing: 12,
+                                crossAxisSpacing: 12,
+                                childAspectRatio: 0.9,
+                              ),
+                          itemCount: notes.length,
+                          itemBuilder: (context, index) {
+                            final note = notes[index];
+                            // Not sola kaydırılınca silinir
+                            return Dismissible(
+                              key: ValueKey(note.id),
+                              direction: DismissDirection.endToStart,
+                              background: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.red,
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                alignment: Alignment.centerRight,
+                                padding: const EdgeInsets.only(right: 20),
+                                child: const Icon(
+                                  Icons.delete,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              onDismissed: (direction) => _deleteNote(note),
+                              child: NoteCard(
+                                note: note,
+                                onTap: () => _openEditNote(note),
+                              ),
+                            );
+                          },
+                        ),
+                ),
+              ],
             ),
       floatingActionButton: FloatingActionButton(
+        heroTag: 'notes_add',
         onPressed: _openAddNote,
-        tooltip: 'Not ekle',
+        tooltip: s.addNote,
         child: const Icon(Icons.add),
       ),
     );

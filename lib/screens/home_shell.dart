@@ -5,6 +5,7 @@ import 'package:dayloop/screens/routines/routines_screen.dart';
 import 'package:dayloop/screens/settings/settings_screen.dart';
 import 'package:dayloop/screens/tasks/tasks_screen.dart';
 import 'package:dayloop/screens/today/today_screen.dart';
+import 'package:dayloop/utils/strings.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -27,6 +28,7 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
+    final s = S.of(context);
     return Scaffold(
       // IndexedStack sekme değişince ekranların durumunu korur
       body: IndexedStack(index: _selectedIndex, children: _screens),
@@ -37,29 +39,32 @@ class _HomeShellState extends State<HomeShell> {
             _selectedIndex = index;
           });
         },
-        destinations: const [
+        // Simgeler ilk sunumdaki taslaklardan: seçili sekmede dolu simge
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.today_outlined),
-            selectedIcon: Icon(Icons.today),
-            label: 'Bugün',
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home_rounded),
+            label: s.today,
           ),
           NavigationDestination(
-            icon: Icon(Icons.checklist),
-            label: 'Görevler',
+            icon: const Icon(Icons.check_box_outlined),
+            selectedIcon: const Icon(Icons.check_box),
+            label: s.tasks,
           ),
           NavigationDestination(
-            icon: Icon(Icons.sticky_note_2_outlined),
-            selectedIcon: Icon(Icons.sticky_note_2),
-            label: 'Notlar',
+            icon: const Icon(Icons.description_outlined),
+            selectedIcon: const Icon(Icons.description),
+            label: s.notes,
           ),
           NavigationDestination(
-            icon: Icon(Icons.repeat),
-            label: 'Rutinler',
+            icon: const Icon(Icons.refresh),
+            selectedIcon: const Icon(Icons.refresh),
+            label: s.routines,
           ),
           NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings),
-            label: 'Ayarlar',
+            icon: const Icon(Icons.settings_outlined),
+            selectedIcon: const Icon(Icons.settings),
+            label: s.settings,
           ),
         ],
       ),

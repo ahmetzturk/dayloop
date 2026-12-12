@@ -11,7 +11,7 @@ void main() {
   setUp(setUpTestDatabase);
 
   testWidgets('Not yokken bilgi mesajı görünüyor', (WidgetTester tester) async {
-    await tester.pumpWidget(const MaterialApp(home: NotesScreen()));
+    await tester.pumpWidget(testApp(const NotesScreen()));
     // Notların veritabanından yüklenmesini bekle
     await tester.pumpAndSettle();
 
@@ -19,7 +19,7 @@ void main() {
   });
 
   testWidgets('Başlık boşken not kaydedilmiyor', (WidgetTester tester) async {
-    await tester.pumpWidget(const MaterialApp(home: NotesScreen()));
+    await tester.pumpWidget(testApp(const NotesScreen()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byType(FloatingActionButton));
@@ -35,7 +35,7 @@ void main() {
   testWidgets('Eklenen not listede görünüyor ve kaydediliyor', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: NotesScreen()));
+    await tester.pumpWidget(testApp(const NotesScreen()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byType(FloatingActionButton));
@@ -64,7 +64,7 @@ void main() {
       Note(title: 'Kayıtlı not', createdAt: DateTime(2026, 12, 2, 10)),
     );
 
-    await tester.pumpWidget(const MaterialApp(home: NotesScreen()));
+    await tester.pumpWidget(testApp(const NotesScreen()));
     await tester.pumpAndSettle();
 
     expect(find.text('Kayıtlı not'), findsOneWidget);
@@ -74,7 +74,7 @@ void main() {
     await DatabaseService.insertNote(
       Note(title: 'Silinecek not', createdAt: DateTime(2026, 12, 2, 10)),
     );
-    await tester.pumpWidget(const MaterialApp(home: NotesScreen()));
+    await tester.pumpWidget(testApp(const NotesScreen()));
     await tester.pumpAndSettle();
 
     await tester.drag(find.text('Silinecek not'), const Offset(-500, 0));
@@ -82,5 +82,58 @@ void main() {
 
     expect(find.text('Silinecek not'), findsNothing);
     expect(await DatabaseService.getNotes(), isEmpty);
+  });
+
+  testWidgets('Nota dokununca düzenlenip rengi değiştirilebiliyor', (
+    WidgetTester tester,
+  ) async {
+    await DatabaseService.insertNote(
+      Note(title: 'Eski not', createdAt: DateTime(2026, 12, 2, 10)),
+    );
+    await tester.pumpWidget(testApp(const NotesScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Eski not'));
+    await tester.pumpAndSettle();
+    expect(find.text('Notu Düzenle'), findsOneWidget);
+
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Başlık'),
+      'Yeni not',
+    );
+    // Üçüncü rengi (mor) seç
+    await tester.tap(find.byKey(const ValueKey('color_2')));
+    await tester.tap(find.text('Kaydet'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Yeni not'), findsOneWidget);
+    final note = (await DatabaseService.getNotes()).single;
+    expect(note.title, 'Yeni not');
+    expect(note.colorIndex, 2);
+  });
+
+  testWidgets('Arama kutusu notları süzüyor', (WidgetTester tester) async {
+    await DatabaseService.insertNote(
+      Note(
+        title: 'Market',
+        content: 'Süt, ekmek',
+        createdAt: DateTime(2026, 12, 1),
+      ),
+    );
+    await DatabaseService.insertNote(
+      Note(title: 'Kitaplar', createdAt: DateTime(2026, 12, 2)),
+    );
+    await tester.pumpWidget(testApp(const NotesScreen()));
+    await tester.pumpAndSettle();
+
+    // İçerikte geçen kelimeyle arama
+    await tester.enterText(find.byType(TextField), 'ekmek');
+    await tester.pumpAndSettle();
+    expect(find.text('Market'), findsOneWidget);
+    expect(find.text('Kitaplar'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'yok böyle');
+    await tester.pumpAndSettle();
+    expect(find.text('Aramayla eşleşen not yok.'), findsOneWidget);
   });
 }
