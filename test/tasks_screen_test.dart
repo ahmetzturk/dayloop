@@ -13,7 +13,7 @@ void main() {
   testWidgets('Görev yokken bilgi mesajı görünüyor', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: TasksScreen()));
+    await tester.pumpWidget(testApp(const TasksScreen()));
     // Görevlerin veritabanından yüklenmesini bekle
     await tester.pumpAndSettle();
 
@@ -21,7 +21,7 @@ void main() {
   });
 
   testWidgets('Başlık boşken görev kaydedilmiyor', (WidgetTester tester) async {
-    await tester.pumpWidget(const MaterialApp(home: TasksScreen()));
+    await tester.pumpWidget(testApp(const TasksScreen()));
 
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
@@ -41,7 +41,7 @@ void main() {
   });
 
   testWidgets('Eklenen görev listede görünüyor', (WidgetTester tester) async {
-    await tester.pumpWidget(const MaterialApp(home: TasksScreen()));
+    await tester.pumpWidget(testApp(const TasksScreen()));
 
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
@@ -66,7 +66,7 @@ void main() {
   testWidgets('Kutucuğa basınca görev tamamlanıyor', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: TasksScreen()));
+    await tester.pumpWidget(testApp(const TasksScreen()));
 
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
@@ -97,7 +97,7 @@ void main() {
       Task(title: 'Kayıtlı görev', dateTime: DateTime(2026, 12, 2, 10)),
     );
 
-    await tester.pumpWidget(const MaterialApp(home: TasksScreen()));
+    await tester.pumpWidget(testApp(const TasksScreen()));
     await tester.pumpAndSettle();
 
     expect(find.text('Kayıtlı görev'), findsOneWidget);
@@ -109,7 +109,7 @@ void main() {
     await DatabaseService.insertTask(
       Task(title: 'Kitap oku', dateTime: DateTime(2026, 12, 2, 21)),
     );
-    await tester.pumpWidget(const MaterialApp(home: TasksScreen()));
+    await tester.pumpWidget(testApp(const TasksScreen()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byType(Checkbox));
@@ -123,7 +123,7 @@ void main() {
     await DatabaseService.insertTask(
       Task(title: 'Eski başlık', dateTime: DateTime(2026, 12, 2, 10)),
     );
-    await tester.pumpWidget(const MaterialApp(home: TasksScreen()));
+    await tester.pumpWidget(testApp(const TasksScreen()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Eski başlık'));
@@ -152,7 +152,7 @@ void main() {
     await DatabaseService.insertTask(
       Task(title: 'Silinecek görev', dateTime: DateTime(2026, 12, 2, 10)),
     );
-    await tester.pumpWidget(const MaterialApp(home: TasksScreen()));
+    await tester.pumpWidget(testApp(const TasksScreen()));
     await tester.pumpAndSettle();
 
     await tester.drag(find.text('Silinecek görev'), const Offset(-500, 0));
@@ -168,19 +168,84 @@ void main() {
     await DatabaseService.insertTask(
       Task(title: 'Var olan görev', dateTime: DateTime(2026, 12, 2, 10)),
     );
-    await tester.pumpWidget(const MaterialApp(home: TasksScreen()));
+    await tester.pumpWidget(testApp(const TasksScreen()));
     await tester.pumpAndSettle();
 
     // Yeni görev ekranında var
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
     expect(find.text('Formu doldur'), findsOneWidget);
-    await tester.pageBack();
+    // Uygulama Türkçe olduğu için geri düğmesi türüyle bulunur
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     // Düzenleme ekranında yok
     await tester.tap(find.text('Var olan görev'));
     await tester.pumpAndSettle();
     expect(find.text('Formu doldur'), findsNothing);
+  });
+
+  testWidgets('Seçilen hatırlatma zamanı kaydediliyor', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(testApp(const TasksScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(FloatingActionButton));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Başlık'),
+      'Proje toplantısı',
+    );
+
+    // Hatırlatma listesini açıp "30 dakika önce"yi seç
+    await tester.scrollUntilVisible(
+      find.text('Tam saatinde'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.text('Tam saatinde'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('30 dakika önce').last);
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('Kaydet'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.text('Kaydet'));
+    await tester.pumpAndSettle();
+
+    final task = (await DatabaseService.getTasks()).single;
+    expect(task.hasReminder, isTrue);
+    expect(task.reminderMinutes, 30);
+    expect(
+      task.reminderTime,
+      task.dateTime.subtract(const Duration(minutes: 30)),
+    );
+  });
+
+  testWidgets('Hatırlatması açık görevde zil simgesi görünüyor', (
+    WidgetTester tester,
+  ) async {
+    final now = DateTime.now();
+    await DatabaseService.insertTask(
+      Task(title: 'Zilli görev', dateTime: now.add(const Duration(days: 1))),
+    );
+    await DatabaseService.insertTask(
+      Task(
+        title: 'Sessiz görev',
+        dateTime: now.add(const Duration(days: 1)),
+        hasReminder: false,
+      ),
+    );
+    await tester.pumpWidget(testApp(const TasksScreen()));
+    await tester.pumpAndSettle();
+
+    // İki görevden sadece birinde zil var
+    expect(find.byIcon(Icons.notifications_none), findsOneWidget);
+    // Görevler gün başlığının altında listeleniyor
+    expect(find.text('Yarın'), findsOneWidget);
   });
 }

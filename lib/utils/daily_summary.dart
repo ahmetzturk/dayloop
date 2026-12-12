@@ -1,4 +1,5 @@
 import 'package:dayloop/models/task.dart';
+import 'package:dayloop/services/settings_service.dart';
 
 // İki tarih aynı günü mü gösteriyor (saat önemsiz)
 bool isSameDay(DateTime a, DateTime b) {
@@ -8,8 +9,11 @@ bool isSameDay(DateTime a, DateTime b) {
 // Bugünün görevlerinden kısa bir özet cümlesi üretir.
 // Yapay zeka kullanılmaz, görevler sayılır.
 String buildDailySummary(List<Task> todayTasks, DateTime now) {
+  final isEn = SettingsService.language.value == 'en';
   if (todayTasks.isEmpty) {
-    return 'Bugün için planlanmış görev yok.';
+    return isEn
+        ? 'No tasks planned for today.'
+        : 'Bugün için planlanmış görev yok.';
   }
 
   final total = todayTasks.length;
@@ -18,11 +22,15 @@ String buildDailySummary(List<Task> todayTasks, DateTime now) {
       .where((task) => !task.isDone && task.dateTime.isBefore(now))
       .length;
 
-  var summary = 'Bugün $total işin var, $done tanesi tamamlandı.';
+  var summary = isEn
+      ? 'You have $total ${total == 1 ? 'task' : 'tasks'} today, $done done.'
+      : 'Bugün $total işin var, $done tanesi tamamlandı.';
   if (done == total) {
-    summary += ' Hepsini bitirdin, tebrikler!';
+    summary += isEn ? ' All done, well done!' : ' Hepsini bitirdin, tebrikler!';
   } else if (late > 0) {
-    summary += ' $late görevin saati geçti.';
+    summary += isEn
+        ? ' $late ${late == 1 ? 'task is' : 'tasks are'} overdue.'
+        : ' $late görevin saati geçti.';
   }
   return summary;
 }

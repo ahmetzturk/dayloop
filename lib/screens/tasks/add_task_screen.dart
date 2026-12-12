@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:dayloop/models/task.dart';
 import 'package:dayloop/services/ai_service.dart';
 import 'package:dayloop/utils/date_format.dart';
+import 'package:dayloop/utils/strings.dart';
 
 // Hem yeni görev eklemek hem de var olan görevi düzenlemek için kullanılır.
 // task verilirse form o görevin bilgileriyle dolu açılır.
@@ -16,12 +17,16 @@ class AddTaskScreen extends StatefulWidget {
 }
 
 class _AddTaskScreenState extends State<AddTaskScreen> {
+  // Hatırlatma listesinde "Yok" seçeneğinin değeri
+  static const _noReminder = -1;
+
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
   final _descriptionController = TextEditingController();
 
   late DateTime _dateTime;
-  bool _hasReminder = true;
+  // Seçili hatırlatma: görevden kaç dakika önce, ya da _noReminder
+  int _reminder = 0;
 
   // Yapay zeka ile doldurma alanı
   final _sentenceController = TextEditingController();
@@ -37,7 +42,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
       _titleController.text = task.title;
       _descriptionController.text = task.description;
       _dateTime = task.dateTime;
-      _hasReminder = task.hasReminder;
+      _reminder = task.hasReminder ? task.reminderMinutes : _noReminder;
     } else {
       // Varsayılan olarak bir sonraki tam saat seçili gelir
       final now = DateTime.now();
@@ -88,13 +93,8 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     });
 
     if (result == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Yapay zeka şu an yanıt veremedi. Formu elle doldurabilirsin.',
-          ),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(S.of(context).aiFailed)));
     }
   }
 
@@ -145,17 +145,24 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
       title: _titleController.text.trim(),
       description: _descriptionController.text.trim(),
       dateTime: _dateTime,
-      hasReminder: _hasReminder,
+      hasReminder: _reminder != _noReminder,
+      reminderMinutes: _reminder == _noReminder ? 0 : _reminder,
       isDone: widget.task?.isDone ?? false,
     );
-    // Görev, bu ekranı açan Görevler ekranına geri gönderilir
+    // Görev, bu ekranı açan ekrana geri gönderilir
     Navigator.pop(context, task);
   }
 
   @override
   Widget build(BuildContext context) {
+    final s = S.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(_isEditing ? 'Görevi Düzenle' : 'Yeni Görev')),
+      appBar: AppBar(
+        title: Text(
+          _isEditing ? s.editTask : s.newTask,
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        ),
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -165,10 +172,10 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
             if (!_isEditing) ...[
               TextField(
                 controller: _sentenceController,
-                decoration: const InputDecoration(
-                  labelText: 'Cümleyle ekle (yapay zeka)',
-                  hintText: "Örn: Yarın saat 10'da dişçi randevum var",
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: s.aiField,
+                  hintText: s.aiHint,
+                  prefixIcon: const Icon(Icons.auto_awesome),
                 ),
               ),
               const SizedBox(height: 8),
@@ -181,19 +188,16 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.auto_awesome),
-                label: const Text('Formu doldur'),
+                label: Text(s.aiFill),
               ),
               const Divider(height: 32),
             ],
             TextFormField(
               controller: _titleController,
-              decoration: const InputDecoration(
-                labelText: 'Başlık',
-                border: OutlineInputBorder(),
-              ),
+              decoration: InputDecoration(labelText: s.title),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Başlık boş olamaz';
+                  return s.titleRequired;
                 }
                 return null;
               },
@@ -201,37 +205,49 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
             const SizedBox(height: 16),
             TextFormField(
               controller: _descriptionController,
-              decoration: const InputDecoration(
-                labelText: 'Açıklama (isteğe bağlı)',
-                border: OutlineInputBorder(),
-              ),
+              decoration: InputDecoration(labelText: s.description),
               maxLines: 3,
             ),
             const SizedBox(height: 8),
             ListTile(
               leading: const Icon(Icons.calendar_today),
-              title: const Text('Tarih'),
+              title: Text(s.date),
               subtitle: Text(formatDate(_dateTime)),
               onTap: _pickDate,
             ),
             ListTile(
               leading: const Icon(Icons.access_time),
-              title: const Text('Saat'),
+              title: Text(s.time),
               subtitle: Text(formatTime(_dateTime)),
               onTap: _pickTime,
             ),
-            SwitchListTile(
-              secondary: const Icon(Icons.notifications_outlined),
-              title: const Text('Hatırlatma'),
-              value: _hasReminder,
-              onChanged: (value) {
-                setState(() {
-                  _hasReminder = value;
-                });
-              },
+            // Kullanıcı hatırlatmanın ne kadar önce geleceğini seçer
+            ListTile(
+              leading: const Icon(Icons.notifications_outlined),
+              title: Text(s.reminder),
+              trailing: DropdownButton<int>(
+                value: _reminder,
+                underline: const SizedBox(),
+                items: [
+                  DropdownMenuItem(
+                    value: _noReminder,
+                    child: Text(s.reminderNone),
+                  ),
+                  for (final minutes in Task.reminderOptions)
+                    DropdownMenuItem(
+                      value: minutes,
+                      child: Text(s.reminderOption(minutes)),
+                    ),
+                ],
+                onChanged: (value) {
+                  setState(() {
+                    _reminder = value ?? 0;
+                  });
+                },
+              ),
             ),
             const SizedBox(height: 16),
-            FilledButton(onPressed: _save, child: const Text('Kaydet')),
+            FilledButton(onPressed: _save, child: Text(s.save)),
           ],
         ),
       ),

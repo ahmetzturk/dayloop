@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 
 import 'package:dayloop/models/note.dart';
+import 'package:dayloop/theme/app_theme.dart';
+import 'package:dayloop/utils/strings.dart';
 
+// Hem yeni not eklemek hem de var olan notu düzenlemek için kullanılır.
+// note verilirse form o notun bilgileriyle dolu açılır.
 class AddNoteScreen extends StatefulWidget {
-  const AddNoteScreen({super.key});
+  const AddNoteScreen({super.key, this.note});
+
+  final Note? note;
 
   @override
   State<AddNoteScreen> createState() => _AddNoteScreenState();
@@ -13,6 +19,20 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
   final _formKey = GlobalKey<FormState>();
   final _titleController = TextEditingController();
   final _contentController = TextEditingController();
+  int _colorIndex = 0;
+
+  bool get _isEditing => widget.note != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final note = widget.note;
+    if (note != null) {
+      _titleController.text = note.title;
+      _contentController.text = note.content;
+      _colorIndex = note.colorIndex;
+    }
+  }
 
   @override
   void dispose() {
@@ -25,9 +45,12 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     final note = Note(
+      // Düzenlemede id ve eklenme tarihi aynı kalır
+      id: widget.note?.id,
       title: _titleController.text.trim(),
       content: _contentController.text.trim(),
-      createdAt: DateTime.now(),
+      colorIndex: _colorIndex,
+      createdAt: widget.note?.createdAt ?? DateTime.now(),
     );
     // Not, bu ekranı açan Notlar ekranına geri gönderilir
     Navigator.pop(context, note);
@@ -35,8 +58,14 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final s = S.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Yeni Not')),
+      appBar: AppBar(
+        title: Text(
+          _isEditing ? s.editNote : s.newNote,
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        ),
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -44,13 +73,10 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
           children: [
             TextFormField(
               controller: _titleController,
-              decoration: const InputDecoration(
-                labelText: 'Başlık',
-                border: OutlineInputBorder(),
-              ),
+              decoration: InputDecoration(labelText: s.title),
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Başlık boş olamaz';
+                  return s.titleRequired;
                 }
                 return null;
               },
@@ -58,14 +84,46 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
             const SizedBox(height: 16),
             TextFormField(
               controller: _contentController,
-              decoration: const InputDecoration(
-                labelText: 'İçerik',
-                border: OutlineInputBorder(),
-              ),
+              decoration: InputDecoration(labelText: s.content),
               maxLines: 6,
             ),
             const SizedBox(height: 16),
-            FilledButton(onPressed: _save, child: const Text('Kaydet')),
+            Text(s.color, style: const TextStyle(fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            // Renk seçimi: dokunulan daire seçilir
+            Row(
+              children: [
+                for (var i = 0; i < AppTheme.noteColors.length; i++)
+                  GestureDetector(
+                    key: ValueKey('color_$i'),
+                    onTap: () {
+                      setState(() {
+                        _colorIndex = i;
+                      });
+                    },
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      margin: const EdgeInsets.only(right: 10),
+                      decoration: BoxDecoration(
+                        color: AppTheme.noteColors[i],
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: i == _colorIndex
+                              ? AppTheme.primary
+                              : Colors.black12,
+                          width: i == _colorIndex ? 3 : 1,
+                        ),
+                      ),
+                      child: i == _colorIndex
+                          ? const Icon(Icons.check, color: AppTheme.primary)
+                          : null,
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            FilledButton(onPressed: _save, child: Text(s.save)),
           ],
         ),
       ),
