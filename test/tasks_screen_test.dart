@@ -199,12 +199,11 @@ void main() {
     );
 
     // Hatırlatma listesini açıp "30 dakika önce"yi seç
-    await tester.scrollUntilVisible(
-      find.text('Tam saatinde'),
-      200,
-      scrollable: find.byType(Scrollable).last,
-    );
-    await tester.tap(find.text('Tam saatinde'));
+    final dropdown = find.byType(DropdownButton<int>);
+    await tester.ensureVisible(dropdown);
+    await tester.pumpAndSettle();
+    expect(find.text('Tam saatinde'), findsOneWidget);
+    await tester.tap(dropdown);
     await tester.pumpAndSettle();
     await tester.tap(find.text('30 dakika önce').last);
     await tester.pumpAndSettle();

@@ -43,4 +43,9 @@ Future<void> main() async {
   }
 
   runApp(const DayloopApp());
+
+  // Hatırlatmalar her açılışta veritabanındaki görev ve rutinlerden yeniden
+  // kurulur. Uygulama güncellenince ya da Android alarmları silince
+  // bildirimler kaybolmaz. Ekranı bekletmemek için runApp'ten sonra çalışır.
+  NotificationService.rescheduleAll();
 }

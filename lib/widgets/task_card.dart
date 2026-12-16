@@ -60,8 +60,10 @@ class TaskCard extends StatelessWidget {
                   ],
                 ),
               ),
-              // Taslaktaki gibi: hatırlatması açık görevde zil simgesi
-              if (task.hasReminder && !task.isDone)
+              // Taslaktaki gibi: hatırlatması henüz gelmemiş görevde zil simgesi
+              if (task.hasReminder &&
+                  !task.isDone &&
+                  task.reminderTime.isAfter(DateTime.now()))
                 Tooltip(
                   message: S.of(context).reminderOn,
                   child: Icon(
