@@ -8,6 +8,7 @@ import 'package:dayloop/theme/app_theme.dart';
 import 'package:dayloop/utils/daily_summary.dart';
 import 'package:dayloop/utils/date_format.dart';
 import 'package:dayloop/utils/strings.dart';
+import 'package:dayloop/widgets/empty_state.dart';
 import 'package:dayloop/widgets/screen_title.dart';
 import 'package:dayloop/widgets/task_card.dart';
 
@@ -78,16 +79,109 @@ class _TodayScreenState extends State<TodayScreen> {
     await NotificationService.scheduleTaskReminder(edited);
   }
 
-  @override
-  Widget build(BuildContext context) {
+  // Günün özeti: mor kart, solda özet cümlesi, sağda ilerleme halkası
+  Widget _buildSummaryCard(DateTime now) {
     final s = S.of(context);
-    final colors = Theme.of(context).colorScheme;
-    final now = DateTime.now();
-    final doneCount = _todayTasks.where((task) => task.isDone).length;
-    // Saati henüz gelmemiş ilk görev özet kartında "sıradaki" olarak gösterilir
+    // Saati henüz gelmemiş ilk görev kartta "sıradaki" olarak gösterilir
     final upcoming = _todayTasks.where(
       (task) => !task.isDone && task.dateTime.isAfter(now),
     );
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        gradient: AppTheme.summaryGradient,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  s.daySummary,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  buildDailySummary(_todayTasks, now),
+                  style: const TextStyle(color: Colors.white, fontSize: 15),
+                ),
+                if (upcoming.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6),
+                    child: Text(
+                      s.nextTask(
+                        formatTime(upcoming.first.dateTime),
+                        upcoming.first.title,
+                      ),
+                      style: const TextStyle(
+                        color: Color(0xFFE0E7FF),
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          if (_todayTasks.isNotEmpty) ...[
+            const SizedBox(width: 14),
+            _buildProgressRing(),
+          ],
+        ],
+      ),
+    );
+  }
+
+  // Tamamlanan görevlerin oranını gösteren halka, ortasında ör. "2/5" yazar
+  Widget _buildProgressRing() {
+    final doneCount = _todayTasks.where((task) => task.isDone).length;
+    return SizedBox(
+      width: 72,
+      height: 72,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          CircularProgressIndicator(
+            value: doneCount / _todayTasks.length,
+            strokeWidth: 8,
+            strokeCap: StrokeCap.round,
+            color: AppTheme.accent,
+            backgroundColor: Colors.white24,
+            semanticsLabel: S.of(context).progress,
+          ),
+          // FittedBox: yazı büyükse halkanın içine sığacak kadar küçülür
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                '$doneCount/${_todayTasks.length}',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final now = DateTime.now();
+    // Yapılacaklar üstte, tamamlananlar altta gösterilir
+    final sortedTasks = [
+      ..._todayTasks.where((task) => !task.isDone),
+      ..._todayTasks.where((task) => task.isDone),
+    ];
 
     return Scaffold(
       appBar: AppBar(
@@ -103,86 +197,7 @@ class _TodayScreenState extends State<TodayScreen> {
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
               children: [
-                // Günün özeti: taslaktaki mor kart
-                Container(
-                  padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    color: AppTheme.primary,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          const Icon(
-                            Icons.auto_awesome,
-                            color: AppTheme.accent,
-                            size: 18,
-                          ),
-                          const SizedBox(width: 6),
-                          // Flexible: büyük yazıda satıra sığmazsa alta geçer
-                          Flexible(
-                            child: Text(
-                              s.daySummary,
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        buildDailySummary(_todayTasks, now),
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 15,
-                        ),
-                      ),
-                      if (upcoming.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Text(
-                            s.nextTask(
-                              formatTime(upcoming.first.dateTime),
-                              upcoming.first.title,
-                            ),
-                            style: const TextStyle(
-                              color: Color(0xFFE0E7FF),
-                              fontSize: 13,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                if (_todayTasks.isNotEmpty) ...[
-                  const SizedBox(height: 18),
-                  Row(
-                    children: [
-                      Text(
-                        s.progress,
-                        style: TextStyle(color: colors.onSurfaceVariant),
-                      ),
-                      const Spacer(),
-                      Text(
-                        '$doneCount / ${_todayTasks.length}',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: colors.primary,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  LinearProgressIndicator(
-                    value: doneCount / _todayTasks.length,
-                    minHeight: 8,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ],
+                _buildSummaryCard(now),
                 const SizedBox(height: 22),
                 Text(
                   s.todaysTasks,
@@ -193,11 +208,11 @@ class _TodayScreenState extends State<TodayScreen> {
                 ),
                 const SizedBox(height: 10),
                 if (_todayTasks.isEmpty)
-                  Text(
-                    s.noTasksToday,
-                    style: TextStyle(color: colors.onSurfaceVariant),
+                  EmptyState(
+                    icon: Icons.wb_sunny_outlined,
+                    text: s.noTasksToday,
                   ),
-                for (final task in _todayTasks)
+                for (final task in sortedTasks)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
                     child: TaskCard(

@@ -7,6 +7,7 @@ import 'package:dayloop/services/notification_service.dart';
 import 'package:dayloop/utils/daily_summary.dart';
 import 'package:dayloop/utils/date_format.dart';
 import 'package:dayloop/utils/strings.dart';
+import 'package:dayloop/widgets/empty_state.dart';
 import 'package:dayloop/widgets/screen_title.dart';
 import 'package:dayloop/widgets/task_card.dart';
 
@@ -93,6 +94,38 @@ class _TasksScreenState extends State<TasksScreen> {
     await NotificationService.scheduleTaskReminder(task);
   }
 
+  // Gün başlığı ve yanında o günün sayacı, ör. "Bugün   2 / 5"
+  Widget _buildDayHeader(DateTime day, DateTime now) {
+    final colors = Theme.of(context).colorScheme;
+    final dayTasks = _tasks.where((task) => isSameDay(task.dateTime, day));
+    final doneCount = dayTasks.where((task) => task.isDone).length;
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            formatRelativeDay(day, now),
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+          decoration: BoxDecoration(
+            color: colors.primary.withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Text(
+            '$doneCount / ${dayTasks.length}',
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.bold,
+              color: colors.primary,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
@@ -102,7 +135,7 @@ class _TasksScreenState extends State<TasksScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _tasks.isEmpty
-          ? Center(child: Text(s.noTasks, textAlign: TextAlign.center))
+          ? EmptyState(icon: Icons.check_box_outlined, text: s.noTasks)
           : ListView.builder(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 96),
               itemCount: _tasks.length,
@@ -118,13 +151,7 @@ class _TasksScreenState extends State<TasksScreen> {
                     if (isNewDay)
                       Padding(
                         padding: const EdgeInsets.fromLTRB(4, 12, 4, 8),
-                        child: Text(
-                          formatRelativeDay(task.dateTime, now),
-                          style: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
+                        child: _buildDayHeader(task.dateTime, now),
                       ),
                     // Görev sola kaydırılınca silinir
                     Padding(

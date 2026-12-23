@@ -13,11 +13,10 @@ class NoteCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Kartlar açık renkli olduğu için yazılar koyu temada da koyu kalır
-    const dark = Color(0xFF1F2333);
-    const muted = Color(0xFF4A5068);
+    // Yazı renkleri temadan gelir: açık kartta koyu, koyu kartta açık yazı
+    final colors = Theme.of(context).colorScheme;
     return Material(
-      color: AppTheme.noteColors[note.colorIndex % AppTheme.noteColors.length],
+      color: AppTheme.noteColor(context, note.colorIndex),
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
@@ -25,16 +24,17 @@ class NoteCard extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            // stretch: yazısı kısa olan kart da sütunun tamamını kaplar
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
                 note.title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.bold,
-                  color: dark,
+                  color: colors.onSurface,
                 ),
               ),
               const SizedBox(height: 6),
@@ -42,13 +42,16 @@ class NoteCard extends StatelessWidget {
                 child: Text(
                   note.content,
                   overflow: TextOverflow.fade,
-                  style: const TextStyle(fontSize: 13, color: muted),
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: colors.onSurfaceVariant,
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
               Text(
                 formatRelativeDay(note.createdAt, DateTime.now()),
-                style: const TextStyle(fontSize: 11, color: muted),
+                style: TextStyle(fontSize: 11, color: colors.onSurfaceVariant),
               ),
             ],
           ),

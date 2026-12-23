@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
 import 'package:dayloop/models/task.dart';
+import 'package:dayloop/theme/app_theme.dart';
 import 'package:dayloop/utils/date_format.dart';
 import 'package:dayloop/utils/strings.dart';
 
-// Görev kartı: kutucuk, saat, başlık ve hatırlatması açıksa zil simgesi.
+// Görev kartı: solda renkli şerit, kutucuk, saat, başlık ve hatırlatması
+// açıksa zil simgesi. Saati geçen görev turuncu görünür.
 // Bugün ve Görevler ekranları aynı kartı kullanır.
 class TaskCard extends StatelessWidget {
   const TaskCard({
@@ -20,13 +22,26 @@ class TaskCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = S.of(context);
     final colors = Theme.of(context).colorScheme;
+    final now = DateTime.now();
+    final isLate = !task.isDone && task.dateTime.isBefore(now);
+
+    // Şeridin rengi görevin durumunu gösterir
+    Color stripeColor = colors.primary;
+    if (task.isDone) stripeColor = colors.outlineVariant;
+    if (isLate) stripeColor = AppTheme.overdueColor(context);
+
     return Card(
+      // Şerit, kartın yuvarlak köşelerinden taşmasın
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(6, 10, 16, 10),
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border(left: BorderSide(color: stripeColor, width: 5)),
+          ),
+          padding: const EdgeInsets.fromLTRB(4, 10, 16, 10),
           child: Row(
             children: [
               Checkbox(
@@ -39,10 +54,15 @@ class TaskCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      formatTime(task.dateTime),
+                      isLate
+                          ? '${formatTime(task.dateTime)} · ${s.overdue}'
+                          : formatTime(task.dateTime),
                       style: TextStyle(
                         fontSize: 12,
-                        color: colors.onSurfaceVariant,
+                        fontWeight: isLate ? FontWeight.bold : null,
+                        color: isLate
+                            ? AppTheme.overdueColor(context)
+                            : colors.onSurfaceVariant,
                       ),
                     ),
                     Text(
@@ -63,9 +83,9 @@ class TaskCard extends StatelessWidget {
               // Taslaktaki gibi: hatırlatması henüz gelmemiş görevde zil simgesi
               if (task.hasReminder &&
                   !task.isDone &&
-                  task.reminderTime.isAfter(DateTime.now()))
+                  task.reminderTime.isAfter(now))
                 Tooltip(
-                  message: S.of(context).reminderOn,
+                  message: s.reminderOn,
                   child: Icon(
                     Icons.notifications_none,
                     size: 22,
