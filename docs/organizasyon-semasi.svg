@@ -39,10 +39,10 @@
   <circle cx="344" cy="334" r="6" fill="#4F46E5"/>
   <text x="358" y="340" font-size="17" font-weight="700" fill="#1F2333">Geliştirme</text>
   <circle cx="346" cy="365" r="2.5" fill="#9AA0BC"/><text x="358" y="370" font-size="15" fill="#4A5068">Görev yönetimi</text>
-  <circle cx="346" cy="391" r="2.5" fill="#9AA0BC"/><text x="358" y="396" font-size="15" fill="#4A5068">Bugün ekranı</text>
-  <circle cx="346" cy="417" r="2.5" fill="#9AA0BC"/><text x="358" y="422" font-size="15" fill="#4A5068">Hatırlatma bildirimleri</text>
-  <circle cx="346" cy="443" r="2.5" fill="#9AA0BC"/><text x="358" y="448" font-size="15" fill="#4A5068">YZ: doğal dilden görev</text>
-  <circle cx="346" cy="469" r="2.5" fill="#9AA0BC"/><text x="358" y="474" font-size="15" fill="#4A5068">YZ: günlük özet</text>
+  <circle cx="346" cy="391" r="2.5" fill="#9AA0BC"/><text x="358" y="396" font-size="15" fill="#4A5068">SQLite veritabanı</text>
+  <circle cx="346" cy="417" r="2.5" fill="#9AA0BC"/><text x="358" y="422" font-size="15" fill="#4A5068">Bugün ekranı, günlük özet</text>
+  <circle cx="346" cy="443" r="2.5" fill="#9AA0BC"/><text x="358" y="448" font-size="15" fill="#4A5068">Hatırlatma bildirimleri</text>
+  <circle cx="346" cy="469" r="2.5" fill="#9AA0BC"/><text x="358" y="474" font-size="15" fill="#4A5068">YZ: doğal dilden görev</text>
 
   <!-- Aykut: Tanıtım -->
   <rect x="620" y="304" width="262" height="196" rx="16" fill="#FFFFFF" stroke="#E4E5EF"/>
@@ -59,9 +59,8 @@
   <text x="938" y="340" font-size="17" font-weight="700" fill="#1F2333">Geliştirme</text>
   <circle cx="926" cy="365" r="2.5" fill="#9AA0BC"/><text x="938" y="370" font-size="15" fill="#4A5068">Uygulama iskeleti, alt menü</text>
   <circle cx="926" cy="391" r="2.5" fill="#9AA0BC"/><text x="938" y="396" font-size="15" fill="#4A5068">Notlar</text>
-  <circle cx="926" cy="417" r="2.5" fill="#9AA0BC"/><text x="938" y="422" font-size="15" fill="#4A5068">SQLite veritabanı</text>
-  <circle cx="926" cy="443" r="2.5" fill="#9AA0BC"/><text x="938" y="448" font-size="15" fill="#4A5068">Rutinler</text>
-  <circle cx="926" cy="469" r="2.5" fill="#9AA0BC"/><text x="938" y="474" font-size="15" fill="#4A5068">Ayarlar (dil, tema)</text>
+  <circle cx="926" cy="417" r="2.5" fill="#9AA0BC"/><text x="938" y="422" font-size="15" fill="#4A5068">Rutinler</text>
+  <circle cx="926" cy="443" r="2.5" fill="#9AA0BC"/><text x="938" y="448" font-size="15" fill="#4A5068">Ayarlar (dil, tema)</text>
 
   <!-- Ortak -->
   <rect x="40" y="524" width="1120" height="64" rx="18" fill="#EEEDFD" stroke="#D9D7FA"/>

@@ -35,8 +35,8 @@ Uygulamanın ayırt edici özelliği, kullanıcının görev eklemek için form 
 
 Temel özellikler tamamlandıktan sonra eklenecek:
 
-- **Doğal dilden görev oluşturma (YZ):** Yazılan cümleden görevin otomatik oluşturulması.
-- **Günlük özet (YZ):** Günün görevlerinden kısa bir özet (ör. "Bugün 5 işin var, 2'si gecikmiş").
+- **Doğal dilden görev oluşturma (YZ):** Yazılan cümleden görevin otomatik oluşturulması. Yapay zeka uygulamada yalnızca bu iş için kullanılır.
+- **Günlük özet:** Günün görevlerinden kısa bir özet (ör. "Bugün 5 işin var, 2 tanesi tamamlandı"). Yapay zeka kullanılmaz, görevler sayılarak yazılır.
 - **Rutinler:** Tekrar eden işler için adım adım kontrol listesi (ör. Sabah rutini: su iç → spor → e-posta kontrol).
 - **Ayarlar:** Türkçe / İngilizce dil seçimi, açık / koyu tema, yazı boyutu, saat dilimi. Ayarlar cihazda saklanır.
 
@@ -90,14 +90,14 @@ Veritabanı 2. sürümdedir; eski (1. sürüm) veritabanı silinmeden yükseltil
 - Proje planlaması ve takibi
 - Haftalık ilerleme raporları
 - Ekip üyelerinin performans kaydı
-- **Geliştirme:** Görev yönetimi, Bugün ekranı, hatırlatma bildirimleri, YZ özellikleri (doğal dilden görev, günlük özet)
+- **Geliştirme:** Görev yönetimi, SQLite veritabanı, Bugün ekranı ve günlük özet, hatırlatma bildirimleri, YZ ile doğal dilden görev
 
 ### Aykut Demir – Halkla İlişkiler Sorumlusu, Geliştirici
 
 - Medium / blog tanıtım paylaşımları
 - Ekran görüntüleri ve tanıtım materyalleri
 - Paylaşımların haftalık rapora eklenmesi
-- **Geliştirme:** Uygulama iskeleti ve alt menü, Notlar, SQLite veritabanı, Rutinler, Ayarlar
+- **Geliştirme:** Uygulama iskeleti ve alt menü, Notlar, Rutinler, Ayarlar
 
 İşler **özellik bazında** dağıtıldı: her üye kendi özelliğinin ekranını, verisini ve mantığını baştan sona yazar. Böylece iki üye de kodun tamamına hakim olur ve katkılar dengeli olur.
 
