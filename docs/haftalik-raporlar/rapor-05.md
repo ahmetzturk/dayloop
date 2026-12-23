@@ -28,6 +28,7 @@ Yeni özellik eklenmedi; uygulamaya kendi simgesi yapıldı, arayüz iyileştiri
 - ✅ Hatırlatmalar her açılışta veritabanından yeniden kuruluyor (#8)
 - ✅ Hatırlatma zamanı geçen görevde zil simgesi artık görünmüyor (#8)
 - ✅ App Check debug token'ı koda yazılmadan komut satırından verilebiliyor (#7; 12.12.2026'da birleştirildi, 4. raporda yer almamıştı)
+- ✅ Simge ve arayüz Pull Request'i (#9) incelendi, onaylandı ve birleştirildi
 - ⏳ Tanıtım videosu
 
 ## Karşılaşılan sorunlar ve çözümleri
@@ -51,7 +52,7 @@ Yeni özellik eklenmedi; uygulamaya kendi simgesi yapıldı, arayüz iyileştiri
 
 ## GitHub katkıları
 
-- Ahmet Öztürk: 12 commit, 1 Pull Request (#9)
+- Ahmet Öztürk: 13 commit, 1 Pull Request (#9, birleştirildi)
 - Aykut Demir: 1 commit, 1 Pull Request (#8, birleştirildi)
 
 4. raporda sayılmayan 12.12.2026 tarihli işler: Aykut Demir, 4 commit ve 1 Pull Request (#7, birleştirildi).

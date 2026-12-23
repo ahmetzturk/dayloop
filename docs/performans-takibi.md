@@ -39,7 +39,7 @@ Proje yöneticisi bu dosyayı her hafta günceller. Proje sonunda her üyenin pe
 - ↪ Proje raporunun ilk hali: Aykut'a geçti
 - ⏳ Uygulama anlatım videosu (Aykut ile birlikte)
 
-**Özet:** 21 tamamlandı, 1 başka üyeye geçti, 1 başlamadı · 37 commit ve 2 birleştirme, 3 Pull Request (23.12.2026 itibarıyla)
+**Özet:** 21 tamamlandı, 1 başka üyeye geçti, 1 başlamadı · 38 commit ve 2 birleştirme, 3 Pull Request (23.12.2026 itibarıyla)
 
 ## Aykut Demir
 
@@ -63,9 +63,10 @@ Proje yöneticisi bu dosyayı her hafta günceller. Proje sonunda her üyenin pe
 - ✅ Proje raporu, ekran görüntüleri ve kurulum rehberinin güncellenmesi (12.12.2026, Ahmet'ten devralındı)
 - ✅ Büyük yazıdaki taşmaların düzeltilmesi, hatırlatmaların her açılışta yeniden kurulması, zamanı geçen hatırlatmada zil simgesinin gizlenmesi (23.12.2026, Pull Request #8)
 - ✅ Yapay zekanın Türkçe testinin yazılması (12.12.2026, Pull Request #6)
+- ✅ Simge ve arayüz Pull Request'inin (#9) incelenmesi ve birleştirilmesi (23.12.2026)
 - ⏳ Tanıtım videosu
 - ⏳ Uygulama anlatım videosu (Ahmet ile birlikte)
 
 **Not:** #5, #6, #7 ve #8 Ahmet'in incelemesi beklenmeden birleştirildi. Bundan sonra Pull Request'lerde Ahmet reviewer olarak eklenecek ve birleştirmeyi o yapacak.
 
-**Özet:** 18 tamamlandı, 1 gecikti, 1 başka üyeye geçti, 2 başlamadı · 17 commit ve 6 birleştirme, 6 Pull Request (23.12.2026 itibarıyla)
+**Özet:** 19 tamamlandı, 1 gecikti, 1 başka üyeye geçti, 2 başlamadı · 17 commit ve 7 birleştirme, 6 Pull Request (23.12.2026 itibarıyla)

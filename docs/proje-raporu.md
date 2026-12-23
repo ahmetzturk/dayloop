@@ -298,7 +298,7 @@ Durum yönetimi `setState` ve `ValueNotifier` ile yapıldı; ek bir kütüphane 
 
 ## 12. Ekip Katkıları
 
-- **Ahmet Öztürk:** proje yönetimi, kapsam ve plan dokümanları, ekran taslakları, haftalık raporlar ve performans takibi; görev ekranları, SQLite altyapısı, bildirimler, Bugün ekranı, yapay zeka, uygulama simgesi ve arayüz iyileştirmeleri · 37 commit, 3 Pull Request
+- **Ahmet Öztürk:** proje yönetimi, kapsam ve plan dokümanları, ekran taslakları, haftalık raporlar ve performans takibi; görev ekranları, SQLite altyapısı, bildirimler, Bugün ekranı, yapay zeka, uygulama simgesi ve arayüz iyileştirmeleri · 38 commit, 3 Pull Request
 - **Aykut Demir:** tanıtım (Medium); uygulama iskeleti ve alt menü, Notlar, Rutinler, Ayarlar (tema, dil, yazı boyutu, saat dilimi), veritabanı 2. sürüm, hatırlatma zamanı seçimi, arayüz iyileştirmeleri, yapay zeka testi, App Check token düzeni · 17 commit, 6 Pull Request
 
 Commit sayıları 23.12.2026 itibarıyla, birleştirme commit'leri hariç.
