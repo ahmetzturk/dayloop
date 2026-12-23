@@ -121,11 +121,14 @@ class _TodayScreenState extends State<TodayScreen> {
                             size: 18,
                           ),
                           const SizedBox(width: 6),
-                          Text(
-                            s.daySummary,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
+                          // Flexible: büyük yazıda satıra sığmazsa alta geçer
+                          Flexible(
+                            child: Text(
+                              s.daySummary,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                           ),
                         ],

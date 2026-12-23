@@ -221,12 +221,14 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
               subtitle: Text(formatTime(_dateTime)),
               onTap: _pickTime,
             ),
-            // Kullanıcı hatırlatmanın ne kadar önce geleceğini seçer
+            // Kullanıcı hatırlatmanın ne kadar önce geleceğini seçer.
+            // Seçim başlığın altında: büyük yazıda da satıra sığar.
             ListTile(
               leading: const Icon(Icons.notifications_outlined),
               title: Text(s.reminder),
-              trailing: DropdownButton<int>(
+              subtitle: DropdownButton<int>(
                 value: _reminder,
+                isExpanded: true,
                 underline: const SizedBox(),
                 items: [
                   DropdownMenuItem(
