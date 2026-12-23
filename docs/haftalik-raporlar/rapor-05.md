@@ -17,6 +17,7 @@ Yeni özellik eklenmedi; küçük arayüz hataları düzeltildi ve hatırlatmala
 - ✅ Yapay zeka testi düzeltildi: istekler arasına bekleme eklendi, bir cümlenin beklenen kelimesi düzeltildi
 - ✅ Kapsam dokümanı ve organizasyon şeması güncellendi: SQLite iş bölümü ve günlük özetin yapay zekasız olduğu düzeltildi
 - ✅ Proje raporu ve performans takibi 23 Aralık durumuna getirildi
+- ✅ Proje raporuna gereksinimler, iş planı ve görev tanımları, iş takip çizelgesi, risk analizi ve B planı eklendi
 
 ### Aykut Demir
 
@@ -45,7 +46,7 @@ Yeni özellik eklenmedi; küçük arayüz hataları düzeltildi ve hatırlatmala
 
 ## GitHub katkıları
 
-- Ahmet Öztürk: 6 commit
+- Ahmet Öztürk: 8 commit
 - Aykut Demir: 1 commit, 1 Pull Request (#8, birleştirildi)
 
 4. raporda sayılmayan 12.12.2026 tarihli işler: Aykut Demir, 4 commit ve 1 Pull Request (#7, birleştirildi).
@@ -54,3 +55,4 @@ Yeni özellik eklenmedi; küçük arayüz hataları düzeltildi ve hatırlatmala
 
 - **Ahmet:** Yeni Pull Request'lerin incelenmesi
 - **Aykut:** Tanıtım videosu, Medium paylaşımı
+- **Birlikte:** Uygulama anlatım videosu, 27.12.2026 teslimi

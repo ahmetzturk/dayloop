@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="872" viewBox="0 0 1200 872" font-family="Roboto, 'Segoe UI', Arial, sans-serif">
+  <rect x="0" y="0" width="1200" height="872" rx="24" fill="#F6F6FB"/>
+  <text x="40" y="54" font-size="26" font-weight="700" fill="#1F2333">İş takip çizelgesi</text>
+  <text x="40" y="80" font-size="15" fill="#4A5068">19 Ekim – 27 Aralık 2026 · 23 Aralık 2026 durumu</text>
+
+  <!-- Ara sınav haftaları -->
+  <rect x="496" y="98" width="166" height="624" fill="#E7E6FB" opacity="0.55"/>
+  <text x="579" y="90" font-size="13" fill="#4A5068" text-anchor="middle">Ara sınavlar</text>
+
+  <!-- Haftalar -->
+  <text x="371.5" y="120" font-size="15" font-weight="700" fill="#1F2333" text-anchor="middle">Hafta 5</text><text x="371.5" y="138" font-size="13" fill="#4A5068" text-anchor="middle">19 Eki</text>
+  <text x="454.5" y="120" font-size="15" font-weight="700" fill="#1F2333" text-anchor="middle">Hafta 6</text><text x="454.5" y="138" font-size="13" fill="#4A5068" text-anchor="middle">26 Eki</text>
+  <text x="537.5" y="120" font-size="15" font-weight="700" fill="#1F2333" text-anchor="middle">Hafta 7</text><text x="537.5" y="138" font-size="13" fill="#4A5068" text-anchor="middle">2 Kas</text>
+  <text x="620.5" y="120" font-size="15" font-weight="700" fill="#1F2333" text-anchor="middle">Hafta 8</text><text x="620.5" y="138" font-size="13" fill="#4A5068" text-anchor="middle">9 Kas</text>
+  <text x="703.5" y="120" font-size="15" font-weight="700" fill="#1F2333" text-anchor="middle">Hafta 9</text><text x="703.5" y="138" font-size="13" fill="#4A5068" text-anchor="middle">16 Kas</text>
+  <text x="786.5" y="120" font-size="15" font-weight="700" fill="#1F2333" text-anchor="middle">Hafta 10</text><text x="786.5" y="138" font-size="13" fill="#4A5068" text-anchor="middle">23 Kas</text>
+  <text x="869.5" y="120" font-size="15" font-weight="700" fill="#1F2333" text-anchor="middle">Hafta 11</text><text x="869.5" y="138" font-size="13" fill="#4A5068" text-anchor="middle">30 Kas</text>
+  <text x="952.5" y="120" font-size="15" font-weight="700" fill="#1F2333" text-anchor="middle">Hafta 12</text><text x="952.5" y="138" font-size="13" fill="#4A5068" text-anchor="middle">7 Ara</text>
+  <text x="1035.5" y="120" font-size="15" font-weight="700" fill="#1F2333" text-anchor="middle">Hafta 13</text><text x="1035.5" y="138" font-size="13" fill="#4A5068" text-anchor="middle">14 Ara</text>
+  <text x="1118.5" y="120" font-size="15" font-weight="700" fill="#1F2333" text-anchor="middle">Hafta 14</text><text x="1118.5" y="138" font-size="13" fill="#4A5068" text-anchor="middle">21 Ara</text>
+  <path d="M330 150 V722" stroke="#DADCE8" stroke-width="1"/>
+  <path d="M413 150 V722" stroke="#DADCE8" stroke-width="1"/>
+  <path d="M496 150 V722" stroke="#DADCE8" stroke-width="1"/>
+  <path d="M579 150 V722" stroke="#DADCE8" stroke-width="1"/>
+  <path d="M662 150 V722" stroke="#DADCE8" stroke-width="1"/>
+  <path d="M745 150 V722" stroke="#DADCE8" stroke-width="1"/>
+  <path d="M828 150 V722" stroke="#DADCE8" stroke-width="1"/>
+  <path d="M911 150 V722" stroke="#DADCE8" stroke-width="1"/>
+  <path d="M994 150 V722" stroke="#DADCE8" stroke-width="1"/>
+  <path d="M1077 150 V722" stroke="#DADCE8" stroke-width="1"/>
+  <path d="M1160 150 V722" stroke="#DADCE8" stroke-width="1"/>
+
+  <!-- İşler: üstte plan (gri), altta gerçekleşen (renkli) -->
+  <path d="M40 150 H1160" stroke="#E4E5EF"/>
+  <text x="40" y="178" font-size="16" fill="#1F2333">Ortam, repo, kapsam, taslaklar</text>
+  <rect x="334" y="156" width="75" height="8" rx="4" fill="#B4B8CC"/>
+  <rect x="334" y="168" width="75" height="20" rx="6" fill="#0F766E"/><text x="371.5" y="183" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Birlikte</text>
+  <path d="M40 194 H1160" stroke="#E4E5EF"/>
+  <text x="40" y="222" font-size="16" fill="#1F2333">Uygulama iskeleti, alt menü</text>
+  <rect x="417" y="200" width="75" height="8" rx="4" fill="#B4B8CC"/>
+  <rect x="334" y="212" width="75" height="20" rx="6" fill="#F59E0B"/><text x="371.5" y="227" font-size="13" font-weight="700" fill="#1F2333" text-anchor="middle">Aykut</text>
+  <path d="M40 238 H1160" stroke="#E4E5EF"/>
+  <text x="40" y="266" font-size="16" fill="#1F2333">Görev ekleme ve listeleme</text>
+  <rect x="417" y="244" width="75" height="8" rx="4" fill="#B4B8CC"/>
+  <rect x="417" y="256" width="75" height="20" rx="6" fill="#4F46E5"/><text x="454.5" y="271" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Ahmet</text>
+  <path d="M40 282 H1160" stroke="#E4E5EF"/>
+  <text x="40" y="310" font-size="16" fill="#1F2333">SQLite veritabanı</text>
+  <rect x="500" y="288" width="75" height="8" rx="4" fill="#B4B8CC"/>
+  <rect x="832" y="300" width="75" height="20" rx="6" fill="#4F46E5"/><text x="869.5" y="315" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Ahmet</text>
+  <path d="M40 326 H1160" stroke="#E4E5EF"/>
+  <text x="40" y="354" font-size="16" fill="#1F2333">Hatırlatma bildirimleri</text>
+  <rect x="500" y="332" width="75" height="8" rx="4" fill="#B4B8CC"/>
+  <rect x="832" y="344" width="75" height="20" rx="6" fill="#4F46E5"/><text x="869.5" y="359" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Ahmet</text>
+  <path d="M40 370 H1160" stroke="#E4E5EF"/>
+  <text x="40" y="398" font-size="16" fill="#1F2333">Bugün ekranı, günlük özet</text>
+  <rect x="583" y="376" width="75" height="8" rx="4" fill="#B4B8CC"/>
+  <rect x="832" y="388" width="75" height="20" rx="6" fill="#4F46E5"/><text x="869.5" y="403" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Ahmet</text>
+  <path d="M40 414 H1160" stroke="#E4E5EF"/>
+  <text x="40" y="442" font-size="16" fill="#1F2333">Notlar</text>
+  <rect x="583" y="420" width="75" height="8" rx="4" fill="#B4B8CC"/>
+  <rect x="832" y="432" width="75" height="20" rx="6" fill="#F59E0B"/><text x="869.5" y="447" font-size="13" font-weight="700" fill="#1F2333" text-anchor="middle">Aykut</text>
+  <path d="M40 458 H1160" stroke="#E4E5EF"/>
+  <text x="40" y="486" font-size="16" fill="#1F2333">Cümleden görev (yapay zeka)</text>
+  <rect x="666" y="464" width="158" height="8" rx="4" fill="#B4B8CC"/>
+  <rect x="832" y="476" width="75" height="20" rx="6" fill="#4F46E5"/><text x="869.5" y="491" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Ahmet</text>
+  <path d="M40 502 H1160" stroke="#E4E5EF"/>
+  <text x="40" y="530" font-size="16" fill="#1F2333">Rutinler</text>
+  <rect x="666" y="508" width="158" height="8" rx="4" fill="#B4B8CC"/>
+  <rect x="915" y="520" width="75" height="20" rx="6" fill="#F59E0B"/><text x="952.5" y="535" font-size="13" font-weight="700" fill="#1F2333" text-anchor="middle">Aykut</text>
+  <path d="M40 546 H1160" stroke="#E4E5EF"/>
+  <text x="40" y="574" font-size="16" fill="#1F2333">Ayarlar</text>
+  <rect x="832" y="552" width="158" height="8" rx="4" fill="#B4B8CC"/>
+  <rect x="832" y="564" width="158" height="20" rx="6" fill="#F59E0B"/><text x="911.0" y="579" font-size="13" font-weight="700" fill="#1F2333" text-anchor="middle">Aykut</text>
+  <path d="M40 590 H1160" stroke="#E4E5EF"/>
+  <text x="40" y="618" font-size="16" fill="#1F2333">Testler, hata düzeltmeleri</text>
+  <rect x="832" y="596" width="158" height="8" rx="4" fill="#B4B8CC"/>
+  <rect x="832" y="608" width="324" height="20" rx="6" fill="#0F766E"/><text x="994.0" y="623" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Birlikte</text>
+  <path d="M40 634 H1160" stroke="#E4E5EF"/>
+  <text x="40" y="662" font-size="16" fill="#1F2333">Proje raporu</text>
+  <rect x="998" y="640" width="158" height="8" rx="4" fill="#B4B8CC"/>
+  <rect x="915" y="652" width="241" height="20" rx="6" fill="#0F766E"/><text x="1035.5" y="667" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Birlikte</text>
+  <path d="M40 678 H1160" stroke="#E4E5EF"/>
+  <text x="40" y="706" font-size="16" fill="#1F2333">Tanıtım ve anlatım videoları</text>
+  <rect x="998" y="684" width="158" height="8" rx="4" fill="#B4B8CC"/>
+  <rect x="1081" y="696" width="75" height="20" rx="6" fill="#FFFFFF" stroke="#4A5068" stroke-dasharray="4 3"/><text x="1118.5" y="711" font-size="13" fill="#4A5068" text-anchor="middle">Bekliyor</text>
+  <path d="M40 722 H1160" stroke="#E4E5EF"/>
+
+  <!-- Önemli tarihler -->
+  <text x="40" y="752" font-size="16" font-weight="700" fill="#1F2333">Önemli tarihler</text>
+  <path d="M692 736 l9 9 l-9 9 l-9 -9 z" fill="#B91C1C"/><text x="692" y="774" font-size="14" font-weight="700" fill="#1F2333" text-anchor="middle">İlk sunum</text><text x="692" y="792" font-size="13" fill="#4A5068" text-anchor="middle">18 Kasım</text>
+  <path d="M858 736 l9 9 l-9 9 l-9 -9 z" fill="#B91C1C"/><text x="858" y="774" font-size="14" font-weight="700" fill="#1F2333" text-anchor="middle">İkinci sunum</text><text x="858" y="792" font-size="13" fill="#4A5068" text-anchor="middle">2 Aralık</text>
+  <path d="M1154 736 l9 9 l-9 9 l-9 -9 z" fill="#B91C1C"/><text x="1154" y="774" font-size="14" font-weight="700" fill="#1F2333" text-anchor="middle">Teslim</text><text x="1154" y="792" font-size="13" fill="#4A5068" text-anchor="middle">27 Aralık</text>
+
+  <!-- Açıklama -->
+  <rect x="40" y="826" width="34" height="8" rx="4" fill="#B4B8CC"/><text x="84" y="835" font-size="15" fill="#4A5068">Planlanan</text>
+  <rect x="190" y="822" width="34" height="16" rx="4" fill="#4F46E5"/><text x="234" y="835" font-size="15" fill="#4A5068">Ahmet</text>
+  <rect x="340" y="822" width="34" height="16" rx="4" fill="#F59E0B"/><text x="384" y="835" font-size="15" fill="#4A5068">Aykut</text>
+  <rect x="490" y="822" width="34" height="16" rx="4" fill="#0F766E"/><text x="534" y="835" font-size="15" fill="#4A5068">Birlikte</text>
+</svg>

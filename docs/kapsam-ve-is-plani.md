@@ -160,7 +160,7 @@ Haftalar dersin haftalarıdır.
 - Rutinler Hafta 9–10 yerine Hafta 12'de, Ayarlar (koyu tema #5, dil, yazı boyutu ve saat dilimi #6) Hafta 11–12'de tamamlandı.
 - Temel ve ek özelliklerin hepsi uygulamada çalışıyor. Günlük özet görevler sayılarak hazırlanıyor, yapay zeka ile özet yapılmadı.
 - Ahmet'in kalan işlerini Aykut devraldı. [Proje raporu](proje-raporu.md) hazırlandı.
-- Yapay zekanın Türkçe testi 23 Aralık'ta çalıştırıldı, 30 cümlenin 30'u doğru çıktı. Kalan iş: tanıtım videosu (Aykut).
+- Yapay zekanın Türkçe testi 23 Aralık'ta çalıştırıldı, 30 cümlenin 30'u doğru çıktı. Kalan işler: tanıtım videosu (Aykut) ve uygulama anlatım videosu (birlikte).
 
 ## 8. Riskler ve Önlemler
 
