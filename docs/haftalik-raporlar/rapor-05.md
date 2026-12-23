@@ -14,6 +14,7 @@ Yeni özellik eklenmedi; küçük arayüz hataları düzeltildi ve hatırlatmala
 
 - ✅ `main` dalının son hali kontrol edildi: 51 testin hepsi geçiyor, `flutter analyze` uyarısız (23.12.2026)
 - ✅ Yapay zekanın Türkçe testi emülatörde çalıştırıldı: başlık, tarih ve saat 30 cümlenin 30'unda doğru (23.12.2026)
+- ✅ Yapay zeka testi düzeltildi: istekler arasına bekleme eklendi, bir cümlenin beklenen kelimesi düzeltildi
 - ✅ Kapsam dokümanı ve organizasyon şeması güncellendi: SQLite iş bölümü ve günlük özetin yapay zekasız olduğu düzeltildi
 - ✅ Proje raporu ve performans takibi 23 Aralık durumuna getirildi
 
@@ -32,7 +33,7 @@ Yeni özellik eklenmedi; küçük arayüz hataları düzeltildi ve hatırlatmala
 - **Sorun:** Uygulama güncellenince ya da Android alarmları silince kurulmuş hatırlatmalar kaybolabiliyordu.
   **Çözüm:** Hatırlatmalar her açılışta veritabanındaki görev ve rutinlerden yeniden kuruluyor.
 - **Sorun:** Yapay zeka testi 30 isteği ara vermeden gönderdiği için Gemini'nin ücretsiz katmanındaki dakikada 15 istek sınırına takıldı.
-  **Çözüm:** Cümleler araya bekleme konarak gönderildi. Bekleme, test dosyasına bir sonraki Pull Request ile eklenecek.
+  **Çözüm:** Teste her cümleden sonra 5 saniye bekleme eklendi.
 - **Sorun:** Kapsam dokümanı ve organizasyon şeması uygulamanın son haliyle uyuşmuyordu.
   **Çözüm:** Dokümanlar kod ve GitHub kayıtlarıyla karşılaştırılıp düzeltildi.
 - **Sorun:** Pull Request #7 ve #8 Ahmet'in incelemesi beklenmeden birleştirildi.
@@ -44,12 +45,12 @@ Yeni özellik eklenmedi; küçük arayüz hataları düzeltildi ve hatırlatmala
 
 ## GitHub katkıları
 
-- Ahmet Öztürk: 5 commit
+- Ahmet Öztürk: 6 commit
 - Aykut Demir: 1 commit, 1 Pull Request (#8, birleştirildi)
 
 4. raporda sayılmayan 12.12.2026 tarihli işler: Aykut Demir, 4 commit ve 1 Pull Request (#7, birleştirildi).
 
 ## Gelecek hafta planı
 
-- **Ahmet:** Yapay zeka testinin kota sınırına göre düzeltilmesi, yeni Pull Request'lerin incelenmesi
+- **Ahmet:** Yeni Pull Request'lerin incelenmesi
 - **Aykut:** Tanıtım videosu, Medium paylaşımı

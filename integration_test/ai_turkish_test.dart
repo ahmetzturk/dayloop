@@ -42,7 +42,7 @@ const _cases = [
   _Case('Elektrik faturasını yarın öde', 'fatura', 1, null),
   _Case('Pazar günü saat 10da kahvaltıya git', 'kahvaltı', 'pazar', '10:00'),
   _Case("Bugün saat 17'de spor salonuna git", 'spor', 0, '17:00'),
-  _Case("Yarın gece 23:30'da ilacını al", 'ilaç', 1, '23:30'),
+  _Case("Yarın gece 23:30'da ilacını al", 'ilac', 1, '23:30'),
   _Case('Salı 13:00 Ayşe ile öğle yemeği', 'yemeğ', 'salı', '13:00'),
   _Case("Perşembe sabah 9'da sınav var", 'sınav', 'perşembe', '09:00'),
   _Case('Annemin doğum günü hediyesini al', 'hediye', null, null),
@@ -62,6 +62,10 @@ const _cases = [
   _Case('Cuma günü kirayı öde', 'kira', 'cuma', null),
   _Case("Bugün 16:20'de çocuğu okuldan al", 'okul', 0, '16:20'),
 ];
+
+// Gemini'nin ücretsiz katmanı dakikada en fazla 15 istek kabul ediyor.
+// Her cümleden sonra beklenir, böylece dakikada en fazla 12 istek gider.
+const _waitBetweenRequests = Duration(seconds: 5);
 
 const _weekdays = [
   'pazartesi',
@@ -137,6 +141,8 @@ void main() {
         '${problems.isEmpty ? 'DOĞRU ' : 'YANLIŞ'} | ${c.sentence}'
         '${problems.isEmpty ? '' : ' → ${problems.join(', ')}'}',
       );
+
+      await Future.delayed(_waitBetweenRequests);
     }
 
     debugPrint('Sonuç: ${_cases.length} cümleden $correct tanesi doğru');
