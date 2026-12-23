@@ -32,11 +32,11 @@ Proje yöneticisi bu dosyayı her hafta günceller. Proje sonunda her üyenin pe
 - ✅ Doğal dilden görev oluşturma: Gemini, Firebase ve App Check (02.12.2026, Pull Request #3)
 - ✅ Notlar Pull Request'inin (#4) incelenmesi ve birleştirilmesi (02.12.2026)
 - ✅ İkinci sunum (02.12.2026, Aykut ile birlikte)
-- ✅ Kapsam dokümanı, organizasyon şeması, proje raporu ve performans takibinin kontrol edilip güncellenmesi (23.12.2026)
+- ✅ Kapsam dokümanı, organizasyon şeması, proje raporu ve performans takibinin kontrol edilip güncellenmesi; 5. haftalık rapor (23.12.2026)
 - ↪ Yapay zekanın Türkçe testinin cihazda çalıştırılması: Aykut'a geçti
 - ↪ Proje raporu: Aykut'a geçti
 
-**Özet:** 18 tamamlandı, 2 başka üyeye geçti · 28 commit ve 2 birleştirme, 2 Pull Request (23.12.2026 itibarıyla)
+**Özet:** 18 tamamlandı, 2 başka üyeye geçti · 29 commit ve 2 birleştirme, 2 Pull Request (23.12.2026 itibarıyla)
 
 ## Aykut Demir
 
