@@ -59,6 +59,7 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
+    final colors = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -106,17 +107,17 @@ class _AddNoteScreenState extends State<AddNoteScreen> {
                       height: 40,
                       margin: const EdgeInsets.only(right: 10),
                       decoration: BoxDecoration(
-                        color: AppTheme.noteColors[i],
+                        color: AppTheme.noteColor(context, i),
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: i == _colorIndex
-                              ? AppTheme.primary
-                              : Colors.black12,
+                              ? colors.primary
+                              : colors.outlineVariant,
                           width: i == _colorIndex ? 3 : 1,
                         ),
                       ),
                       child: i == _colorIndex
-                          ? const Icon(Icons.check, color: AppTheme.primary)
+                          ? Icon(Icons.check, color: colors.primary)
                           : null,
                     ),
                   ),

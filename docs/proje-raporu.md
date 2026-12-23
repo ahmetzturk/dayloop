@@ -35,7 +35,7 @@ Uygulamanın yaptığı işler. Hepsi uygulamada çalışıyor.
 - **F1:** Kullanıcı başlık, açıklama, tarih ve saat girerek görev ekler. Başlık zorunludur.
 - **F2:** Göreve dokununca aynı form dolu açılır ve görev düzenlenir. Görev sola kaydırılınca silinir.
 - **F3:** Görev tamamlandı olarak işaretlenir, işaret geri alınabilir.
-- **F4:** Görevler güne göre gruplanır (Bugün, Yarın, tarih).
+- **F4:** Görevler güne göre gruplanır (Bugün, Yarın, tarih) ve her günün yanında tamamlanan görev sayısı yazar. Saati geçen görev turuncu gösterilir.
 
 **Yapay zeka ile görev ekleme**
 
@@ -44,7 +44,7 @@ Uygulamanın yaptığı işler. Hepsi uygulamada çalışıyor.
 
 **Bugün ekranı**
 
-- **F7:** Günün özeti, sıradaki görev, ilerleme çubuğu ve bugünün görevleri gösterilir.
+- **F7:** Günün özeti, sıradaki görev, ilerleme halkası ve bugünün görevleri gösterilir. Tamamlanan görevler listenin altına iner.
 
 **Hatırlatmalar**
 
@@ -89,6 +89,7 @@ Uygulamanın bu işleri nasıl yapması gerektiği.
 - Proje planlaması ve takibi, haftalık raporlar, performans kaydı
 - Görev yönetimi, SQLite veritabanı, hatırlatma bildirimleri
 - Bugün ekranı ve günlük özet, yapay zeka ile cümleden görev
+- Uygulama simgesi ve son arayüz iyileştirmeleri
 
 **Aykut Demir – Halkla İlişkiler Sorumlusu, Geliştirici**
 
@@ -125,7 +126,7 @@ Gri çubuklar planı, renkli çubuklar işin yapıldığı haftayı gösterir. Y
 - **18.11.2026 (Hafta 9):** İlk sunum
 - **02.12.2026 (Hafta 11):** SQLite, bildirimler, Bugün ekranı ve yapay zeka (PR #3); Notlar (PR #4); koyu tema (PR #5); ikinci sunum
 - **12.12.2026 (Hafta 12):** Rutinler, ayarlar, hatırlatma zamanı seçimi, arayüzün taslaklara yaklaştırılması, yapay zeka testi (PR #6); App Check debug token'ının komut satırından verilmesi (PR #7)
-- **23.12.2026 (Hafta 14):** Büyük yazıdaki taşmaların düzeltilmesi, hatırlatmaların açılışta yeniden kurulması (PR #8)
+- **23.12.2026 (Hafta 14):** Büyük yazıdaki taşmaların düzeltilmesi, hatırlatmaların açılışta yeniden kurulması (PR #8); uygulama simgesi ve arayüz iyileştirmeleri (PR #9)
 
 ### Plandan sapmalar
 
@@ -202,7 +203,7 @@ Her risk için önce alınan önlem, sonra önlem yetmezse uygulanacak B planı 
 ### Temel özellikler (hepsi tamamlandı)
 
 - **Görev yönetimi:** ekleme, düzenleme, sola kaydırarak silme, tamamlandı işareti; görevler güne göre gruplanır (Bugün, Yarın, tarih)
-- **Bugün ekranı:** selamlama, günün özeti, sıradaki görev, ilerleme çubuğu ve bugünün görevleri
+- **Bugün ekranı:** selamlama, günün özeti, sıradaki görev, ilerleme halkası ve bugünün görevleri
 - **Notlar:** başlık, içerik ve renkten oluşan notlar; arama, düzenleme, sola kaydırarak silme
 - **Hatırlatma bildirimi:** görevin saatinde ya da seçilen süre kadar önce (15 dakika, 30 dakika, 1 saat, 2 saat, 1 gün); uygulama kapalıyken de gelir
 - **Yerel veri saklama:** SQLite; veritabanı sürüm yükseltmesinde eski veriler korunur
@@ -256,7 +257,7 @@ Paketlerin ayrıntısı: [Kapsam ve İş Planı, 4. bölüm](kapsam-ve-is-plani.
 Uygulama üç katmana ayrıldı. Ekranlar veritabanını ya da Firebase'i doğrudan bilmez, servisleri çağırır.
 
 - **Ekranlar (`lib/screens`):** Bugün, Görevler, Notlar, Rutinler, Ayarlar ve ekleme / düzenleme formları. `HomeShell` alt menüyü ve beş ekranı `IndexedStack` ile yönetir; sekme değişince ekranların durumu kaybolmaz.
-- **Tekrar kullanılan parçalar (`lib/widgets`):** görev kartı, not kartı, rutin kartı, ekran başlığı
+- **Tekrar kullanılan parçalar (`lib/widgets`):** görev kartı, not kartı, rutin kartı, ekran başlığı, boş liste görünümü
 - **Servisler (`lib/services`):**
   - `DatabaseService`: SQLite işlemleri ve sürüm yükseltme; görevler değişince ekranlara haber verir (`ValueNotifier`)
   - `NotificationService`: bildirimleri kurar, iptal eder; saat dilimi ayarına göre zamanlar
@@ -285,7 +286,7 @@ Durum yönetimi `setState` ve `ValueNotifier` ile yapıldı; ek bir kütüphane 
 
 ## 11. Test ve Kalite
 
-- **51 otomatik test** (`test/`): ekranlar, veritabanı, ayarlar, rutinler, tarih ve özet yardımcıları. Hepsi geçiyor; `flutter analyze` uyarısız.
+- **57 otomatik test** (`test/`): ekranlar, veritabanı, ayarlar, rutinler, arayüz, tarih ve özet yardımcıları. En büyük yazıda ekranların taşmadığı iki dilde kontrol edilir. Hepsi geçiyor; `flutter analyze` uyarısız.
 - **Sürüm yükseltme testi:** eski (1. sürüm) veritabanı yeni sürümle açılınca görevler ve notlar korunuyor.
 - **Yapay zekanın Türkçe testi** (`integration_test/ai_turkish_test.dart`): 30 örnek cümle; başlık, tarih ve saat kontrol edilir, en az %80 doğruluk beklenir. **Sonuç (emülatör, 23.12.2026): 30 cümlenin 30'u doğru.** Ücretsiz katmanın dakikada 15 istek sınırı nedeniyle cümleler araya bekleme konarak gönderildi.
 - **Uçtan uca deneme (emülatör, 12.12.2026):**
@@ -297,7 +298,7 @@ Durum yönetimi `setState` ve `ValueNotifier` ile yapıldı; ek bir kütüphane 
 
 ## 12. Ekip Katkıları
 
-- **Ahmet Öztürk:** proje yönetimi, kapsam ve plan dokümanları, ekran taslakları, haftalık raporlar ve performans takibi; görev ekranları, SQLite altyapısı, bildirimler, Bugün ekranı, yapay zeka · 33 commit, 2 Pull Request
+- **Ahmet Öztürk:** proje yönetimi, kapsam ve plan dokümanları, ekran taslakları, haftalık raporlar ve performans takibi; görev ekranları, SQLite altyapısı, bildirimler, Bugün ekranı, yapay zeka, uygulama simgesi ve arayüz iyileştirmeleri · 37 commit, 3 Pull Request
 - **Aykut Demir:** tanıtım (Medium); uygulama iskeleti ve alt menü, Notlar, Rutinler, Ayarlar (tema, dil, yazı boyutu, saat dilimi), veritabanı 2. sürüm, hatırlatma zamanı seçimi, arayüz iyileştirmeleri, yapay zeka testi, App Check token düzeni · 17 commit, 6 Pull Request
 
 Commit sayıları 23.12.2026 itibarıyla, birleştirme commit'leri hariç.
@@ -312,6 +313,7 @@ Commit sayıları 23.12.2026 itibarıyla, birleştirme commit'leri hariç.
 - **#6** Rutinler, ayarlar, hatırlatma seçenekleri ve arayüz – Aykut
 - **#7** App Check debug token'ının komut satırından verilmesi – Aykut
 - **#8** Büyük yazıdaki taşmalar ve hatırlatmaların açılışta yeniden kurulması – Aykut
+- **#9** Uygulama simgesi ve arayüz iyileştirmeleri – Ahmet
 
 Üye bazında ayrıntı: [performans takibi](performans-takibi.md)
 

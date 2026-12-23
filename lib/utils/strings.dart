@@ -53,6 +53,7 @@ class S {
       _t('Sıradaki: $time · $title', 'Next: $time · $title');
 
   // ---------- Görevler ----------
+  String get overdue => _t('Saati geçti', 'Overdue');
   String get noTasks => _t(
     'Henüz görev yok.\nEklemek için + düğmesine bas.',
     'No tasks yet.\nTap + to add one.',

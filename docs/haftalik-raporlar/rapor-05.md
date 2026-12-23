@@ -6,7 +6,7 @@
 
 ## Özet
 
-Yeni özellik eklenmedi; küçük arayüz hataları düzeltildi ve hatırlatmalar daha güvenilir hale getirildi. Dokümanlar uygulamanın son haliyle karşılaştırılıp güncellendi. Yapay zekanın Türkçe testi çalıştırıldı ve 30 cümlenin 30'u doğru çıktı. Tanıtım videosu bu dönemde tamamlanamadı.
+Yeni özellik eklenmedi; uygulamaya kendi simgesi yapıldı, arayüz iyileştirildi, küçük hatalar düzeltildi ve hatırlatmalar daha güvenilir hale getirildi. Dokümanlar uygulamanın son haliyle karşılaştırılıp güncellendi. Yapay zekanın Türkçe testi çalıştırıldı ve 30 cümlenin 30'u doğru çıktı. Tanıtım videosu bu dönemde tamamlanamadı.
 
 ## Bu hafta yapılanlar
 
@@ -18,6 +18,9 @@ Yeni özellik eklenmedi; küçük arayüz hataları düzeltildi ve hatırlatmala
 - ✅ Kapsam dokümanı ve organizasyon şeması güncellendi: SQLite iş bölümü ve günlük özetin yapay zekasız olduğu düzeltildi
 - ✅ Proje raporu ve performans takibi 23 Aralık durumuna getirildi
 - ✅ Proje raporuna gereksinimler, iş planı ve görev tanımları, iş takip çizelgesi, risk analizi ve B planı eklendi
+- ✅ Uygulama simgesi ve bildirim simgesi yapıldı, telefondaki ad "Dayloop" olarak düzeltildi (#9)
+- ✅ Arayüz iyileştirildi: ilerleme halkası, saati geçen görev uyarısı, günlük sayaç, yeni görev formu, koyu temada not renkleri, boş ekranlar (#9)
+- ✅ Arayüz için 6 test eklendi, toplam 57 test geçiyor; ekran görüntüleri yenilendi (#9)
 
 ### Aykut Demir
 
@@ -39,6 +42,8 @@ Yeni özellik eklenmedi; küçük arayüz hataları düzeltildi ve hatırlatmala
   **Çözüm:** Dokümanlar kod ve GitHub kayıtlarıyla karşılaştırılıp düzeltildi.
 - **Sorun:** Pull Request #7 ve #8 Ahmet'in incelemesi beklenmeden birleştirildi.
   **Çözüm:** Birleşen kod testlerden geçiyor. Bundan sonraki Pull Request'leri Ahmet inceleyip birleştirecek.
+- **Sorun:** Yazısı kısa olan not kartları diğerlerinden dar görünüyordu.
+  **Çözüm:** Kart, bulunduğu sütunun tamamını kaplayacak şekilde düzeltildi ve bunun için test eklendi.
 
 ## Tanıtım faaliyetleri
 
@@ -46,7 +51,7 @@ Yeni özellik eklenmedi; küçük arayüz hataları düzeltildi ve hatırlatmala
 
 ## GitHub katkıları
 
-- Ahmet Öztürk: 8 commit
+- Ahmet Öztürk: 12 commit, 1 Pull Request (#9)
 - Aykut Demir: 1 commit, 1 Pull Request (#8, birleştirildi)
 
 4. raporda sayılmayan 12.12.2026 tarihli işler: Aykut Demir, 4 commit ve 1 Pull Request (#7, birleştirildi).

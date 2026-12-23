@@ -5,6 +5,7 @@ import 'package:dayloop/screens/routines/add_routine_screen.dart';
 import 'package:dayloop/services/database_service.dart';
 import 'package:dayloop/services/notification_service.dart';
 import 'package:dayloop/utils/strings.dart';
+import 'package:dayloop/widgets/empty_state.dart';
 import 'package:dayloop/widgets/routine_card.dart';
 import 'package:dayloop/widgets/screen_title.dart';
 
@@ -95,7 +96,7 @@ class _RoutinesScreenState extends State<RoutinesScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _routines.isEmpty
-          ? Center(child: Text(s.noRoutines, textAlign: TextAlign.center))
+          ? EmptyState(icon: Icons.refresh, text: s.noRoutines)
           : ListView.builder(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
               itemCount: _routines.length,

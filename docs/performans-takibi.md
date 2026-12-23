@@ -35,10 +35,11 @@ Proje yöneticisi bu dosyayı her hafta günceller. Proje sonunda her üyenin pe
 - ✅ Kapsam dokümanı, organizasyon şeması, proje raporu ve performans takibinin kontrol edilip güncellenmesi; 5. haftalık rapor (23.12.2026)
 - ✅ Yapay zekanın Türkçe testinin düzeltilmesi ve emülatörde çalıştırılması: 30 cümlenin 30'u doğru (23.12.2026)
 - ✅ Proje raporunun teslim listesine göre tamamlanması: gereksinimler, iş planı, iş takip çizelgesi, risk analizi ve B planı (23.12.2026)
+- ✅ Uygulama simgesi, bildirim simgesi ve arayüz iyileştirmeleri; not kartı genişliği hatasının düzeltilmesi (23.12.2026, Pull Request #9)
 - ↪ Proje raporunun ilk hali: Aykut'a geçti
 - ⏳ Uygulama anlatım videosu (Aykut ile birlikte)
 
-**Özet:** 20 tamamlandı, 1 başka üyeye geçti, 1 başlamadı · 33 commit ve 2 birleştirme, 2 Pull Request (23.12.2026 itibarıyla)
+**Özet:** 21 tamamlandı, 1 başka üyeye geçti, 1 başlamadı · 37 commit ve 2 birleştirme, 3 Pull Request (23.12.2026 itibarıyla)
 
 ## Aykut Demir
 

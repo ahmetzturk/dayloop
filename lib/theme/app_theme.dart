@@ -8,6 +8,13 @@ class AppTheme {
   static const Color primary = Color(0xFF4F46E5);
   static const Color accent = Color(0xFFFCD34D);
 
+  // Bugün ekranındaki özet kartının renk geçişi
+  static const LinearGradient summaryGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [Color(0xFF625AF0), Color(0xFF3F37C9)],
+  );
+
   // Not kartlarının renkleri: sarı, mavi, mor, yeşil, pembe, gri
   static const List<Color> noteColors = [
     Color(0xFFFEF3C7),
@@ -15,8 +22,31 @@ class AppTheme {
     Color(0xFFEDE9FE),
     Color(0xFFDCFCE7),
     Color(0xFFFEE2E2),
-    Color(0xFFF1F5F9),
+    Color(0xFFE7ECF3),
   ];
+
+  // Aynı renklerin koyu temadaki karşılıkları (sıra aynı olmalı)
+  static const List<Color> darkNoteColors = [
+    Color(0xFF4A3F1A),
+    Color(0xFF1E3A5F),
+    Color(0xFF3B2F63),
+    Color(0xFF1C4532),
+    Color(0xFF5B2430),
+    Color(0xFF334155),
+  ];
+
+  // Seçili temaya göre notun rengi
+  static Color noteColor(BuildContext context, int index) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final list = isDark ? darkNoteColors : noteColors;
+    return list[index % list.length];
+  }
+
+  // Saati geçen görevlerin turuncusu; koyu temada okunsun diye daha açık
+  static Color overdueColor(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return isDark ? const Color(0xFFFDBA74) : const Color(0xFFC2410C);
+  }
 
   static final ThemeData light = _build(
     brightness: Brightness.light,
@@ -114,9 +144,7 @@ class AppTheme {
           borderSide: BorderSide(color: border),
         ),
       ),
-      checkboxTheme: CheckboxThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-      ),
+      checkboxTheme: const CheckboxThemeData(shape: CircleBorder()),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(52),

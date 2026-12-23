@@ -153,6 +153,141 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
     Navigator.pop(context, task);
   }
 
+  // Yapay zeka alanı: cümle kutusu ve "Formu doldur" düğmesi
+  Widget _buildAiBox() {
+    final s = S.of(context);
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: colors.primary.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.auto_awesome, size: 18, color: colors.primary),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  s.aiField,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: colors.primary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: _sentenceController,
+            decoration: InputDecoration(hintText: s.aiHint, hintMaxLines: 2),
+          ),
+          const SizedBox(height: 10),
+          FilledButton.icon(
+            onPressed: _isAiLoading ? null : _fillWithAi,
+            icon: _isAiLoading
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.auto_awesome),
+            label: Text(s.aiFill),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Tarih, saat ve hatırlatma tek kartta: solda adı, sağda seçilen değer.
+  // Değerler Expanded içinde, büyük yazıda sığmazsa alt satıra geçer.
+  Widget _buildTimeCard() {
+    final s = S.of(context);
+    const valueStyle = TextStyle(fontWeight: FontWeight.bold);
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          ListTile(
+            onTap: _pickDate,
+            title: Row(
+              children: [
+                Text(s.date),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    formatDate(_dateTime),
+                    textAlign: TextAlign.end,
+                    style: valueStyle,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Divider(height: 1),
+          ListTile(
+            onTap: _pickTime,
+            title: Row(
+              children: [
+                Text(s.time),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    formatTime(_dateTime),
+                    textAlign: TextAlign.end,
+                    style: valueStyle,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Divider(height: 1),
+          // Kullanıcı hatırlatmanın ne kadar önce geleceğini seçer
+          ListTile(
+            title: Row(
+              children: [
+                Text(s.reminder),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: DropdownButton<int>(
+                    value: _reminder,
+                    isExpanded: true,
+                    underline: const SizedBox(),
+                    items: [
+                      DropdownMenuItem(
+                        value: _noReminder,
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: Text(s.reminderNone, style: valueStyle),
+                      ),
+                      for (final minutes in Task.reminderOptions)
+                        DropdownMenuItem(
+                          value: minutes,
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: Text(
+                            s.reminderOption(minutes),
+                            style: valueStyle,
+                          ),
+                        ),
+                    ],
+                    onChanged: (value) {
+                      setState(() {
+                        _reminder = value ?? 0;
+                      });
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
@@ -169,29 +304,7 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
           padding: const EdgeInsets.all(16),
           children: [
             // Yapay zeka alanı sadece yeni görev eklerken görünür
-            if (!_isEditing) ...[
-              TextField(
-                controller: _sentenceController,
-                decoration: InputDecoration(
-                  labelText: s.aiField,
-                  hintText: s.aiHint,
-                  prefixIcon: const Icon(Icons.auto_awesome),
-                ),
-              ),
-              const SizedBox(height: 8),
-              FilledButton.tonalIcon(
-                onPressed: _isAiLoading ? null : _fillWithAi,
-                icon: _isAiLoading
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.auto_awesome),
-                label: Text(s.aiFill),
-              ),
-              const Divider(height: 32),
-            ],
+            if (!_isEditing) ...[_buildAiBox(), const SizedBox(height: 16)],
             TextFormField(
               controller: _titleController,
               decoration: InputDecoration(labelText: s.title),
@@ -208,46 +321,8 @@ class _AddTaskScreenState extends State<AddTaskScreen> {
               decoration: InputDecoration(labelText: s.description),
               maxLines: 3,
             ),
-            const SizedBox(height: 8),
-            ListTile(
-              leading: const Icon(Icons.calendar_today),
-              title: Text(s.date),
-              subtitle: Text(formatDate(_dateTime)),
-              onTap: _pickDate,
-            ),
-            ListTile(
-              leading: const Icon(Icons.access_time),
-              title: Text(s.time),
-              subtitle: Text(formatTime(_dateTime)),
-              onTap: _pickTime,
-            ),
-            // Kullanıcı hatırlatmanın ne kadar önce geleceğini seçer.
-            // Seçim başlığın altında: büyük yazıda da satıra sığar.
-            ListTile(
-              leading: const Icon(Icons.notifications_outlined),
-              title: Text(s.reminder),
-              subtitle: DropdownButton<int>(
-                value: _reminder,
-                isExpanded: true,
-                underline: const SizedBox(),
-                items: [
-                  DropdownMenuItem(
-                    value: _noReminder,
-                    child: Text(s.reminderNone),
-                  ),
-                  for (final minutes in Task.reminderOptions)
-                    DropdownMenuItem(
-                      value: minutes,
-                      child: Text(s.reminderOption(minutes)),
-                    ),
-                ],
-                onChanged: (value) {
-                  setState(() {
-                    _reminder = value ?? 0;
-                  });
-                },
-              ),
-            ),
+            const SizedBox(height: 16),
+            _buildTimeCard(),
             const SizedBox(height: 16),
             FilledButton(onPressed: _save, child: Text(s.save)),
           ],

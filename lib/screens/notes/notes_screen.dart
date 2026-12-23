@@ -4,6 +4,7 @@ import 'package:dayloop/models/note.dart';
 import 'package:dayloop/screens/notes/add_note_screen.dart';
 import 'package:dayloop/services/database_service.dart';
 import 'package:dayloop/utils/strings.dart';
+import 'package:dayloop/widgets/empty_state.dart';
 import 'package:dayloop/widgets/note_card.dart';
 import 'package:dayloop/widgets/screen_title.dart';
 
@@ -94,7 +95,7 @@ class _NotesScreenState extends State<NotesScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _notes.isEmpty
-          ? Center(child: Text(s.noNotes, textAlign: TextAlign.center))
+          ? EmptyState(icon: Icons.description_outlined, text: s.noNotes)
           : Column(
               children: [
                 // Taslaktaki arama kutusu
@@ -115,7 +116,10 @@ class _NotesScreenState extends State<NotesScreen> {
                 ),
                 Expanded(
                   child: notes.isEmpty
-                      ? Center(child: Text(s.noMatchingNotes))
+                      ? EmptyState(
+                          icon: Icons.search_off,
+                          text: s.noMatchingNotes,
+                        )
                       // Notlar iki sütunlu renkli kartlar halinde
                       : GridView.builder(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
@@ -124,7 +128,7 @@ class _NotesScreenState extends State<NotesScreen> {
                                 crossAxisCount: 2,
                                 mainAxisSpacing: 12,
                                 crossAxisSpacing: 12,
-                                childAspectRatio: 0.9,
+                                childAspectRatio: 1.05,
                               ),
                           itemCount: notes.length,
                           itemBuilder: (context, index) {
