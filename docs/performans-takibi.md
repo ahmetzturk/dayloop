@@ -2,7 +2,7 @@
 
 Proje yöneticisi bu dosyayı her hafta günceller. Proje sonunda her üyenin performans raporu bu kayıtlardan hazırlanır.
 
-**Son güncelleme:** 12 Aralık 2026
+**Son güncelleme:** 23 Aralık 2026
 
 **İşaretler:** ✅ Tamamlandı · 🔄 Devam ediyor · ⏳ Başlamadı · ⚠️ Gecikti · ↪ Başka üyeye geçti
 
@@ -30,12 +30,13 @@ Proje yöneticisi bu dosyayı her hafta günceller. Proje sonunda her üyenin pe
 - ✅ SQLite veritabanı altyapısı; görevlerin kaydedilmesi, düzenlenmesi ve silinmesi (02.12.2026, Pull Request #3)
 - ✅ Bugün ekranı ve günlük özet (02.12.2026, Pull Request #3)
 - ✅ Doğal dilden görev oluşturma: Gemini, Firebase ve App Check (02.12.2026, Pull Request #3)
-- ✅ Notlar Pull Request'inin (#4) birleştirilmesi (02.12.2026)
+- ✅ Notlar Pull Request'inin (#4) incelenmesi ve birleştirilmesi (02.12.2026)
 - ✅ İkinci sunum (02.12.2026, Aykut ile birlikte)
+- ✅ Kapsam dokümanı, organizasyon şeması, proje raporu ve performans takibinin kontrol edilip güncellenmesi (23.12.2026)
 - ↪ Yapay zekanın Türkçe testinin cihazda çalıştırılması: Aykut'a geçti
 - ↪ Proje raporu: Aykut'a geçti
 
-**Özet:** 17 tamamlandı, 2 başka üyeye geçti · 25 commit ve 2 birleştirme, 2 Pull Request (12.12.2026 itibarıyla)
+**Özet:** 18 tamamlandı, 2 başka üyeye geçti · 28 commit ve 2 birleştirme, 2 Pull Request (23.12.2026 itibarıyla)
 
 ## Aykut Demir
 
@@ -47,7 +48,7 @@ Proje yöneticisi bu dosyayı her hafta günceller. Proje sonunda her üyenin pe
 - ✅ İlk sunum (18.11.2026, Ahmet ile birlikte)
 - ✅ Tanıtım kanalının açılması ve ilk paylaşım (01.11.2026, Medium)
 - ↪ SQLite veritabanı altyapısı ve görevlerin kaydedilmesi: Ahmet'in Pull Request'ine (#3) alındı
-- ✅ Görevler Pull Request'inin (#3) birleştirilmesi (02.12.2026)
+- ✅ Görevler Pull Request'inin (#3) incelenmesi ve birleştirilmesi (02.12.2026)
 - ✅ Notlar ekranı ve not veritabanı işlemleri (02.12.2026, Pull Request #4)
 - ✅ Ayarlar: koyu tema (02.12.2026, Pull Request #5)
 - ✅ İkinci sunum (02.12.2026, Ahmet ile birlikte)
@@ -55,10 +56,12 @@ Proje yöneticisi bu dosyayı her hafta günceller. Proje sonunda her üyenin pe
 - ✅ Ayarlar: dil, yazı boyutu, saat dilimi; ayarların kaydedilmesi (12.12.2026, Pull Request #6)
 - ✅ Veritabanının 2. sürüme yükseltilmesi; notların düzenlenmesi ve rengi (12.12.2026, Pull Request #6)
 - ✅ Hatırlatma zamanı seçimi ve ekranların taslaklara yaklaştırılması (12.12.2026, Pull Request #6)
+- ✅ App Check debug token'ının koda yazılmadan komut satırından verilmesi (12.12.2026, Pull Request #7)
 - ✅ Proje raporu, ekran görüntüleri ve kurulum rehberinin güncellenmesi (12.12.2026, Ahmet'ten devralındı)
+- ✅ Büyük yazıdaki taşmaların düzeltilmesi, hatırlatmaların her açılışta yeniden kurulması, zamanı geçen hatırlatmada zil simgesinin gizlenmesi (23.12.2026, Pull Request #8)
 - 🔄 Yapay zekanın Türkçe testinin cihazda çalıştırılması (Ahmet'ten devralındı; test hazır, App Check kaydı bekleniyor)
 - ⏳ Tanıtım videosu
 
-**Not:** #5 ve #6 Ahmet'in incelemesi beklenmeden birleştirildi. Bundan sonra Pull Request'lerde Ahmet reviewer olarak eklenecek ve birleştirmeyi o yapacak.
+**Not:** #5, #6, #7 ve #8 Ahmet'in incelemesi beklenmeden birleştirildi. Bundan sonra Pull Request'lerde Ahmet reviewer olarak eklenecek ve birleştirmeyi o yapacak.
 
-**Özet:** 15 tamamlandı, 1 devam ediyor, 1 gecikti, 1 başka üyeye geçti, 1 başlamadı · 12 commit ve 4 birleştirme, 4 Pull Request (12.12.2026 itibarıyla)
+**Özet:** 17 tamamlandı, 1 devam ediyor, 1 gecikti, 1 başka üyeye geçti, 1 başlamadı · 17 commit ve 6 birleştirme, 6 Pull Request (23.12.2026 itibarıyla)

@@ -3,7 +3,7 @@
 - **Ders:** Mobile Programming – İstanbul Üniversitesi Cerrahpaşa
 - **Ekip:** Ahmet Öztürk (Proje Yöneticisi, Geliştirici), Aykut Demir (Halkla İlişkiler Sorumlusu, Geliştirici)
 - **Repo:** <https://github.com/ahmetzturk/dayloop>
-- **Rapor tarihi:** 12 Aralık 2026
+- **Rapor tarihi:** 23 Aralık 2026
 
 ## 1. Proje Özeti
 
@@ -118,7 +118,8 @@ Durum yönetimi `setState` ve `ValueNotifier` ile yapıldı; ek bir kütüphane 
 - **01.11.2026 (Hafta 6):** Görev ekleme ve listeleme (PR #2); ilk Medium tanıtım yazısı
 - **18.11.2026 (Hafta 9):** İlk sunum
 - **02.12.2026 (Hafta 11):** SQLite, bildirimler, Bugün ekranı ve yapay zeka (PR #3); Notlar (PR #4); koyu tema (PR #5); ikinci sunum
-- **12.12.2026 (Hafta 12):** Rutinler, ayarlar, hatırlatma zamanı seçimi, arayüzün taslaklara yaklaştırılması, yapay zeka testi (PR #6)
+- **12.12.2026 (Hafta 12):** Rutinler, ayarlar, hatırlatma zamanı seçimi, arayüzün taslaklara yaklaştırılması, yapay zeka testi (PR #6); App Check debug token'ının komut satırından verilmesi (PR #7)
+- **23.12.2026 (Hafta 14):** Büyük yazıdaki taşmaların düzeltilmesi, hatırlatmaların açılışta yeniden kurulması (PR #8)
 
 ### Pull Request'ler
 
@@ -128,21 +129,23 @@ Durum yönetimi `setState` ve `ValueNotifier` ile yapıldı; ek bir kütüphane 
 - **#4** Notlar ekranı ve not veritabanı işlemleri – Aykut
 - **#5** Ayarlar ekranına koyu tema – Aykut
 - **#6** Rutinler, ayarlar, hatırlatma seçenekleri ve arayüz – Aykut
+- **#7** App Check debug token'ının komut satırından verilmesi – Aykut
+- **#8** Büyük yazıdaki taşmalar ve hatırlatmaların açılışta yeniden kurulması – Aykut
 
 ### Plandan sapmalar
 
 - SQLite altyapısı, görevlerin kaydedilmesiyle iç içe olduğu için Aykut'tan Ahmet'in Pull Request'ine (#3) alındı.
 - Rutinler Hafta 9–10 yerine Hafta 12'de tamamlandı.
-- #5 ve #6 inceleme beklenmeden birleştirildi; birleştirme sonrası incelemeye alındı.
+- #5, #6, #7 ve #8 inceleme beklenmeden birleştirildi; #5 ve #6 birleştirme sonrası incelemeye alındı.
 
 Haftalık ayrıntılar: [haftalık raporlar](haftalik-raporlar/) · üye bazında: [performans takibi](performans-takibi.md)
 
 ## 8. Ekip ve Katkılar
 
-- **Ahmet Öztürk:** proje yönetimi, kapsam ve plan dokümanları, ekran taslakları, haftalık raporlar ve performans takibi; görev ekranları, SQLite altyapısı, bildirimler, Bugün ekranı, yapay zeka · 25 commit, 2 Pull Request
-- **Aykut Demir:** tanıtım (Medium); uygulama iskeleti ve alt menü, Notlar, Rutinler, Ayarlar (tema, dil, yazı boyutu, saat dilimi), veritabanı 2. sürüm, hatırlatma zamanı seçimi, arayüz iyileştirmeleri, yapay zeka testi · 12 commit, 4 Pull Request
+- **Ahmet Öztürk:** proje yönetimi, kapsam ve plan dokümanları, ekran taslakları, haftalık raporlar ve performans takibi; görev ekranları, SQLite altyapısı, bildirimler, Bugün ekranı, yapay zeka · 28 commit, 2 Pull Request
+- **Aykut Demir:** tanıtım (Medium); uygulama iskeleti ve alt menü, Notlar, Rutinler, Ayarlar (tema, dil, yazı boyutu, saat dilimi), veritabanı 2. sürüm, hatırlatma zamanı seçimi, arayüz iyileştirmeleri, yapay zeka testi, App Check token düzeni · 17 commit, 6 Pull Request
 
-Commit sayıları 12.12.2026 itibarıyla, birleştirme commit'leri hariç.
+Commit sayıları 23.12.2026 itibarıyla, birleştirme commit'leri hariç.
 
 ## 9. Karşılaşılan Sorunlar ve Çözümleri
 
