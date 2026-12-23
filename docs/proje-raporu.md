@@ -28,7 +28,7 @@
 - ✅ **Doğal dilden görev (YZ):** Gemini, Firebase üzerinden; istekler App Check ile korunur
 - ✅ **Rutinler:** adım adım kontrol listesi; işaretler her gün sıfırlanır; isteğe bağlı her gün hatırlatma
 - ✅ **Ayarlar:** açık / koyu tema, Türkçe / İngilizce, yazı boyutu, saat dilimi; ayarlar cihazda saklanır
-- 🔸 **Günlük özet:** çalışıyor, ancak görevler sayılarak hazırlanıyor; yapay zeka ile özet yapılmadı
+- ✅ **Günlük özet:** görevler sayılarak hazırlanır, internetsiz çalışır; dersin şartına uygun olarak yapay zeka yalnızca doğal dilden görev için kullanıldı
 
 ### Kapsam dışı bırakılanlar
 
@@ -160,7 +160,6 @@ Commit sayıları 12.12.2026 itibarıyla, birleştirme commit'leri hariç.
 
 - Bir görev için birden fazla hatırlatma (ör. 1 saat ve 15 dakika önce)
 - Tekrar eden görevler (her hafta, her ay)
-- Yapay zeka ile günlük özet
 - Verilerin bulutta yedeklenmesi
 
 ## 12. Proje Dosyaları
