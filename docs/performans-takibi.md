@@ -33,10 +33,10 @@ Proje yöneticisi bu dosyayı her hafta günceller. Proje sonunda her üyenin pe
 - ✅ Notlar Pull Request'inin (#4) incelenmesi ve birleştirilmesi (02.12.2026)
 - ✅ İkinci sunum (02.12.2026, Aykut ile birlikte)
 - ✅ Kapsam dokümanı, organizasyon şeması, proje raporu ve performans takibinin kontrol edilip güncellenmesi; 5. haftalık rapor (23.12.2026)
-- ↪ Yapay zekanın Türkçe testinin cihazda çalıştırılması: Aykut'a geçti
+- ✅ Yapay zekanın Türkçe testinin emülatörde çalıştırılması: 30 cümlenin 30'u doğru (23.12.2026)
 - ↪ Proje raporu: Aykut'a geçti
 
-**Özet:** 18 tamamlandı, 2 başka üyeye geçti · 29 commit ve 2 birleştirme, 2 Pull Request (23.12.2026 itibarıyla)
+**Özet:** 19 tamamlandı, 1 başka üyeye geçti · 30 commit ve 2 birleştirme, 2 Pull Request (23.12.2026 itibarıyla)
 
 ## Aykut Demir
 
@@ -59,9 +59,9 @@ Proje yöneticisi bu dosyayı her hafta günceller. Proje sonunda her üyenin pe
 - ✅ App Check debug token'ının koda yazılmadan komut satırından verilmesi (12.12.2026, Pull Request #7)
 - ✅ Proje raporu, ekran görüntüleri ve kurulum rehberinin güncellenmesi (12.12.2026, Ahmet'ten devralındı)
 - ✅ Büyük yazıdaki taşmaların düzeltilmesi, hatırlatmaların her açılışta yeniden kurulması, zamanı geçen hatırlatmada zil simgesinin gizlenmesi (23.12.2026, Pull Request #8)
-- 🔄 Yapay zekanın Türkçe testinin cihazda çalıştırılması (Ahmet'ten devralındı; test hazır, App Check kaydı bekleniyor)
+- ✅ Yapay zekanın Türkçe testinin yazılması (12.12.2026, Pull Request #6)
 - ⏳ Tanıtım videosu
 
 **Not:** #5, #6, #7 ve #8 Ahmet'in incelemesi beklenmeden birleştirildi. Bundan sonra Pull Request'lerde Ahmet reviewer olarak eklenecek ve birleştirmeyi o yapacak.
 
-**Özet:** 17 tamamlandı, 1 devam ediyor, 1 gecikti, 1 başka üyeye geçti, 1 başlamadı · 17 commit ve 6 birleştirme, 6 Pull Request (23.12.2026 itibarıyla)
+**Özet:** 18 tamamlandı, 1 gecikti, 1 başka üyeye geçti, 1 başlamadı · 17 commit ve 6 birleştirme, 6 Pull Request (23.12.2026 itibarıyla)

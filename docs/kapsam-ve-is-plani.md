@@ -154,13 +154,13 @@ Haftalar dersin haftalarıdır.
 
 **Her hafta:** ilerleme raporu (Ahmet), en az bir tanıtım paylaşımı (Aykut), performans takibinin güncellenmesi (Ahmet).
 
-### Plandaki değişiklikler ve durum (12 Aralık 2026)
+### Plandaki değişiklikler ve durum (23 Aralık 2026)
 
 - SQLite altyapısı ve görevlerin kaydedilmesi, bildirimler ve Bugün ekranıyla birlikte Ahmet'in Pull Request'ine (#3) alındı. Aykut bu altyapıyı Notlar'da kullandı ve 2. sürüme yükseltti (#6).
 - Rutinler Hafta 9–10 yerine Hafta 12'de, Ayarlar (koyu tema #5, dil, yazı boyutu ve saat dilimi #6) Hafta 11–12'de tamamlandı.
 - Temel ve ek özelliklerin hepsi uygulamada çalışıyor. Günlük özet görevler sayılarak hazırlanıyor, yapay zeka ile özet yapılmadı.
 - Ahmet'in kalan işlerini Aykut devraldı. [Proje raporu](proje-raporu.md) hazırlandı.
-- Kalan işler: yapay zekanın Türkçe testinin cihazda çalıştırılması ve tanıtım videosu (Aykut).
+- Yapay zekanın Türkçe testi 23 Aralık'ta çalıştırıldı, 30 cümlenin 30'u doğru çıktı. Kalan iş: tanıtım videosu (Aykut).
 
 ## 8. Riskler ve Önlemler
 

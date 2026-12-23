@@ -102,7 +102,7 @@ Durum yönetimi `setState` ve `ValueNotifier` ile yapıldı; ek bir kütüphane 
 
 - **51 otomatik test** (`test/`): ekranlar, veritabanı, ayarlar, rutinler, tarih ve özet yardımcıları. Hepsi geçiyor; `flutter analyze` uyarısız.
 - **Sürüm yükseltme testi:** eski (1. sürüm) veritabanı yeni sürümle açılınca görevler ve notlar korunuyor.
-- **Yapay zekanın Türkçe testi** (`integration_test/ai_turkish_test.dart`): 30 örnek cümle; başlık, tarih ve saat kontrol edilir, en az %80 doğruluk beklenir. Test hazır ve cihazda çalışıyor; sonucu App Check kaydı yapıldıktan sonra bu bölüme eklenecek.
+- **Yapay zekanın Türkçe testi** (`integration_test/ai_turkish_test.dart`): 30 örnek cümle; başlık, tarih ve saat kontrol edilir, en az %80 doğruluk beklenir. **Sonuç (emülatör, 23.12.2026): 30 cümlenin 30'u doğru.** Ücretsiz katmanın dakikada 15 istek sınırı nedeniyle cümleler araya bekleme konarak gönderildi.
 - **Uçtan uca deneme (emülatör, 12.12.2026):**
   - Eski sürümün verisi üzerine kurulumda veriler korundu
   - 17:00'deki göreve "30 dakika önce" seçildi; bildirim 16:30'da geldi
@@ -142,7 +142,7 @@ Haftalık ayrıntılar: [haftalık raporlar](haftalik-raporlar/) · üye bazınd
 
 ## 8. Ekip ve Katkılar
 
-- **Ahmet Öztürk:** proje yönetimi, kapsam ve plan dokümanları, ekran taslakları, haftalık raporlar ve performans takibi; görev ekranları, SQLite altyapısı, bildirimler, Bugün ekranı, yapay zeka · 29 commit, 2 Pull Request
+- **Ahmet Öztürk:** proje yönetimi, kapsam ve plan dokümanları, ekran taslakları, haftalık raporlar ve performans takibi; görev ekranları, SQLite altyapısı, bildirimler, Bugün ekranı, yapay zeka · 30 commit, 2 Pull Request
 - **Aykut Demir:** tanıtım (Medium); uygulama iskeleti ve alt menü, Notlar, Rutinler, Ayarlar (tema, dil, yazı boyutu, saat dilimi), veritabanı 2. sürüm, hatırlatma zamanı seçimi, arayüz iyileştirmeleri, yapay zeka testi, App Check token düzeni · 17 commit, 6 Pull Request
 
 Commit sayıları 23.12.2026 itibarıyla, birleştirme commit'leri hariç.
