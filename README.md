@@ -14,7 +14,7 @@
 
 ## Özellikler
 
-- **Bugün:** günün özeti, ilerleme çubuğu ve bugünün görevleri
+- **Bugün:** günün özeti, ilerleme halkası ve bugünün görevleri
 - **Görevler:** ekleme, düzenleme, silme, tamamlandı işareti
 - **Cümleden görev (yapay zeka):** yazılan cümleden başlık, tarih ve saati Gemini doldurur, kullanıcı kontrol edip kaydeder
 - **Hatırlatmalar:** görevin saatinde ya da seçilen süre kadar önce bildirim
